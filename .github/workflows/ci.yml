@@ -84,9 +84,12 @@ jobs:
           git clone --depth 1 --branch v1.11.0 https://github.com/bats-core/bats-core.git "$RUNNER_TEMP/bats"
           sudo "$RUNNER_TEMP/bats/install.sh" /usr/local
       - name: Run read-only scripts as root
-        run: sudo --preserve-env=SCRIPT_TIMEOUT bats --print-output-on-failure tests/linux
+        run: sudo --preserve-env=SCRIPT_TIMEOUT,SCAN_TIMEOUT,AUDIT_SCAN_TIMEOUT bats --print-output-on-failure tests/linux
         env:
           SCRIPT_TIMEOUT: "180"
+          # Keep whole-filesystem audits short on the runner; a timed-out scan still has to exit cleanly.
+          SCAN_TIMEOUT: "60"
+          AUDIT_SCAN_TIMEOUT: "60"
 
   windows-runtime:
     name: Windows scripts (Pester, PowerShell 5.1)

@@ -5,6 +5,7 @@
 # syntax-checked. Run as root in CI (sudo bats tests/linux) so checks see the real system.
 
 ROOT="$(cd "$BATS_TEST_DIRNAME/../.." && pwd)"
+# Each script runs within the TIMEOUT its header declares; SCRIPT_TIMEOUT is only a fallback.
 SCRIPT_TIMEOUT="${SCRIPT_TIMEOUT:-180}"
 
 # Slow or network-heavy scripts that are syntax-checked but not executed in CI.
@@ -24,17 +25,20 @@ syntax_ok() {
 }
 
 runs_cleanly() {
-    local script="$1" name category first
+    local script="$1" name category first limit
     name="$(basename "$script")"
     for s in "${SKIP_RUN[@]}"; do
         [ "$s" = "$name" ] && skip "slow or network-heavy; syntax-checked only"
     done
 
-    run timeout "$SCRIPT_TIMEOUT" bash "$script"
+    limit="$(header_value "$script" TIMEOUT)"
+    [[ "$limit" =~ ^[0-9]+$ ]] || limit="$SCRIPT_TIMEOUT"
+
+    run timeout "$limit" bash "$script"
     echo "exit=$status"
     echo "$output" | head -n 20
 
-    [ "$status" -ne 124 ] || { echo "timed out after ${SCRIPT_TIMEOUT}s"; return 1; }
+    [ "$status" -ne 124 ] || { echo "exceeded its declared TIMEOUT of ${limit}s"; return 1; }
     [ "$status" -le 2 ] || { echo "exit code must be 0, 1 or 2"; return 1; }
     [ -n "$output" ] || { echo "script printed nothing"; return 1; }
 

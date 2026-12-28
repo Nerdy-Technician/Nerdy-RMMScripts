@@ -62,7 +62,11 @@ Windows and Linux runners.
    - **Environment vars:** the `ENV` lines in the header, e.g. `DISK_WARN=80 DISK_ALERT=95`
 3. Using it as a **script check**? Add `2` to the check's *Warning* return codes.
 
-Want everything at once? [`catalog/trmm-community-scripts.json`](catalog/trmm-community-scripts.json) describes every
+**Sync everything automatically:** [`tools/trmm-sync.py`](tools/trmm-sync.py) pushes the whole library (or a
+filtered part of it) into your TacticalRMM server through its API, from your computer or a GitHub Action.
+See [TRMM-SYNC.md](TRMM-SYNC.md).
+
+Prefer files? [`catalog/trmm-community-scripts.json`](catalog/trmm-community-scripts.json) describes every
 script in the [community-scripts](https://github.com/amidaware/community-scripts) format (name, description, shell,
 category, timeout, environment variables), and [`catalog/scripts.json`](catalog/scripts.json) is the full machine-readable catalog.
 

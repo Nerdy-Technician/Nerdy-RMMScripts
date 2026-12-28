@@ -1,5 +1,9 @@
 ![REPO LOGO](Images/RepoLogo.png)
 
+<p align="center">
+  <a href="https://discord.gg/FhwKMgupxB"><img src="https://raw.githubusercontent.com/Nerdy-Technician/NerdyStore/main/.github/discord-button.svg" alt="Join the Discord" height="56"></a>
+</p>
+
 [![CI](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/actions/workflows/ci.yml/badge.svg)](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Nerdy-Technician/Nerdy-RMMScripts/badge)](https://scorecard.dev/viewer/?uri=github.com/Nerdy-Technician/Nerdy-RMMScripts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

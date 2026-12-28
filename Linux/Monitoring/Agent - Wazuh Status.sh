@@ -1,4 +1,64 @@
-#!/bin/bash
-# Agent - Wazuh Status (from Check - Wazuh_is_running.sh)
-SERVICE="wazuh-agent.service"
-if [ "$(systemctl is-active $SERVICE)" = "active" ]; then echo "Wazuh Agent Running"; exit 0; else echo "Wazuh Agent NOT running"; systemctl start $SERVICE; if [ "$(systemctl is-active $SERVICE)" = "active" ]; then echo "Wazuh Agent started"; exit 2; else echo "Wazuh Agent failed to start"; exit 1; fi; fi
+#!/usr/bin/env bash
+#
+# SYNOPSIS:    Agent - Wazuh Status
+# DESCRIPTION: Checks that the Wazuh agent service is installed and running, and restarts it if it is down.
+# MODIFIES:    Yes
+# TIMEOUT:     60
+# ENV:         WAZUH_SERVICE=wazuh-agent.service   systemd unit name of the agent
+# ENV:         AUTO_RESTART=1   Set to 0 to only report, without attempting a restart
+# ENV:         RESTART_WAIT=15   Seconds to wait for the service to come up after a restart
+# EXIT CODES:  0 Running | 1 Not installed or still down | 2 Was down, restarted successfully
+# REQUIRES:    systemd
+#
+set -uo pipefail
+
+WAZUH_SERVICE="${WAZUH_SERVICE:-wazuh-agent.service}"
+AUTO_RESTART="${AUTO_RESTART:-1}"
+RESTART_WAIT="${RESTART_WAIT:-15}"
+LABEL="Wazuh agent"
+SERVICE="$WAZUH_SERVICE"
+
+if ! command -v systemctl >/dev/null 2>&1 || [ ! -d /run/systemd/system ]; then
+    echo "SKIP: systemd is not running on this host"
+    exit 0
+fi
+
+# LoadState is "not-found" when the unit file does not exist.
+load_state=$(systemctl show -p LoadState --value "$SERVICE" 2>/dev/null)
+if [ "$load_state" != "loaded" ]; then
+    echo "ALERT: $LABEL is not installed (unit $SERVICE not found)"
+    exit 1
+fi
+
+state=$(systemctl is-active "$SERVICE" 2>/dev/null)
+if [ "$state" = "active" ]; then
+    echo "OK: $LABEL is running"
+    systemctl show -p MainPID -p ActiveEnterTimestamp "$SERVICE" 2>/dev/null
+    exit 0
+fi
+
+if [ "$AUTO_RESTART" != "1" ]; then
+    echo "ALERT: $LABEL is not running (state: ${state:-unknown})"
+    exit 1
+fi
+
+# Clear a failed/start-limit state so the start is not refused.
+systemctl reset-failed "$SERVICE" >/dev/null 2>&1
+systemctl restart "$SERVICE" >/dev/null 2>&1
+
+waited=0
+while [ "$waited" -lt "$RESTART_WAIT" ]; do
+    sleep 1
+    waited=$((waited + 1))
+    state=$(systemctl is-active "$SERVICE" 2>/dev/null)
+    [ "$state" = "active" ] && break
+done
+
+if [ "$state" = "active" ]; then
+    echo "WARNING: $LABEL was down and has been restarted"
+    exit 2
+fi
+
+echo "ALERT: $LABEL is down and failed to restart (state: ${state:-unknown})"
+journalctl -u "$SERVICE" -n 10 --no-pager 2>/dev/null
+exit 1

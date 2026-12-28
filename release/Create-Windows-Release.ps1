@@ -40,7 +40,7 @@ if (-not (Test-Path $windowsRoot)) { Write-Error "Windows folder not found."; ex
 $scriptFiles = Get-ChildItem $windowsRoot -Recurse -Include *.ps1,*.bat | Where-Object { -not $_.PSIsContainer }
 if (-not $scriptFiles) { Write-Warning "No Windows scripts found" }
 Compress-Archive -Path $scriptFiles.FullName -DestinationPath $archivePath
-Write-Host "Created archive: $archivePath"
+Write-Output "Created archive: $archivePath"
 
 $tag = Get-PreviousTag -Explicit $PreviousTag
 $releaseNotesPath = Join-Path $OutputDir 'ReleaseNotes-Windows.md'
@@ -88,6 +88,6 @@ foreach ($f in $scriptFiles) {
 }
 
 $md -join "`n" | Set-Content -Path $releaseNotesPath -Encoding UTF8
-Write-Host "Release notes generated: $releaseNotesPath"
-Write-Host "Done."
+Write-Output "Release notes generated: $releaseNotesPath"
+Write-Output "Done."
 exit 0

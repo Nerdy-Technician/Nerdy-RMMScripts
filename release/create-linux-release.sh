@@ -11,6 +11,7 @@ while getopts ":p:o:" opt; do
     p) PREVIOUS_TAG="$OPTARG";;
     o) OUTPUT_DIR="$OPTARG";;
     :) echo "Option -$OPTARG requires an argument" >&2; exit 1;;
+    *) echo "Unknown option -$OPTARG" >&2; exit 1;;
   esac
 done
 

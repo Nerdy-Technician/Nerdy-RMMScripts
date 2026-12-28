@@ -1,0 +1,3576 @@
+[
+  {
+    "guid": "60418359-b82b-5328-81a0-f7d504d2e591",
+    "filename": "Linux/Audit/Audit - Proxmox VM LXC Inventory.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Proxmox VM LXC Inventory",
+    "description": "Lists the VMs and LXC containers on this Proxmox VE node with status and start-on-boot, and warns when an on-boot guest is not running.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "120",
+    "syntax": "Environment: ONBOOT_CHECK=Yes  Yes = warn when a guest set to start on boot is not running",
+    "env_vars": [
+      "ONBOOT_CHECK=Yes"
+    ]
+  },
+  {
+    "guid": "1cea48f6-ca16-506a-93a5-81dc9021d5c1",
+    "filename": "Linux/Backup/Check - Borg Backup Age.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Borg Backup Age",
+    "description": "Reads the newest BorgBackup archive and alerts when the repository is unreachable, empty, or the backup is too old.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "300",
+    "syntax": "Environment: BORG_REPO=  Repository location, e.g. ssh://user@host/./repo or /srv/borg/repo\nEnvironment: BORG_PASSPHRASE=  Repository passphrase (or use BORG_PASSCOMMAND; omit for unencrypted repos)\nEnvironment: BORG_PASSCOMMAND=  Command that prints the passphrase, e.g. 'cat /root/.borg-pass'\nEnvironment: BACKUP_WARN_HOURS=26  Warning when the newest archive is older than this (hours)\nEnvironment: BACKUP_ALERT_HOURS=50  Alert when the newest archive is older than this (hours)",
+    "env_vars": [
+      "BORG_REPO=",
+      "BORG_PASSPHRASE=",
+      "BORG_PASSCOMMAND=",
+      "BACKUP_WARN_HOURS=26",
+      "BACKUP_ALERT_HOURS=50"
+    ]
+  },
+  {
+    "guid": "0c30b613-0a0d-53b2-8a1d-14c758cbcadb",
+    "filename": "Linux/Backup/Check - Proxmox Backup Jobs.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Proxmox Backup Jobs",
+    "description": "Reviews vzdump backup tasks on this Proxmox VE node over the lookback window and reports each VMID's result.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "120",
+    "syntax": "Environment: PVE_BACKUP_LOOKBACK_HOURS=26  How far back to look for vzdump tasks (hours)\nEnvironment: PVE_BACKUP_REQUIRE=1  1 = warn when no backup task ran in the window, 0 = OK without backups",
+    "env_vars": [
+      "PVE_BACKUP_LOOKBACK_HOURS=26",
+      "PVE_BACKUP_REQUIRE=1"
+    ]
+  },
+  {
+    "guid": "19f4700d-1ea8-51f6-9d0c-3776c4f38529",
+    "filename": "Linux/Backup/Check - Restic Backup Age.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Restic Backup Age",
+    "description": "Reads the newest restic snapshot and alerts when the repository is unreachable, empty, or the backup is too old.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "300",
+    "syntax": "Environment: RESTIC_REPOSITORY=  Repository location (or set RESTIC_REPOSITORY_FILE)\nEnvironment: RESTIC_PASSWORD_FILE=  File holding the repository password (or RESTIC_PASSWORD / RESTIC_PASSWORD_COMMAND)\nEnvironment: RESTIC_HOST=  Only consider snapshots from this host (default: all hosts)\nEnvironment: BACKUP_WARN_HOURS=26  Warning when the newest snapshot is older than this (hours)\nEnvironment: BACKUP_ALERT_HOURS=50  Alert when the newest snapshot is older than this (hours)",
+    "env_vars": [
+      "RESTIC_REPOSITORY=",
+      "RESTIC_PASSWORD_FILE=",
+      "RESTIC_HOST=",
+      "BACKUP_WARN_HOURS=26",
+      "BACKUP_ALERT_HOURS=50"
+    ]
+  },
+  {
+    "guid": "8f35b644-06f7-53a0-9fa5-3a1151f21f35",
+    "filename": "Linux/Collector Tasks/Agent - ClamAV Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - ClamAV Status",
+    "description": "Checks that ClamAV is installed, its daemon and signature updater are running and signatures are recent.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "30",
+    "syntax": "Environment: SIG_MAX_AGE_DAYS=3  Warn when the newest virus database file is older than this many days (0 = skip)\nEnvironment: REQUIRE_DAEMON=Yes  Yes = alert when clamd is not running; No = only freshclam is required",
+    "env_vars": [
+      "SIG_MAX_AGE_DAYS=3",
+      "REQUIRE_DAEMON=Yes"
+    ]
+  },
+  {
+    "guid": "60e3c546-88e9-5d9a-a3a5-5782916ece5a",
+    "filename": "Linux/Collector Tasks/Check - Docker Service.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Docker Service",
+    "description": "Checks that the Docker service is running and the daemon answers; reports container counts.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "177391da-5c00-544d-a3a3-5318ca97853c",
+    "filename": "Linux/Collector Tasks/Check - SSH Service.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - SSH Service",
+    "description": "Checks that the OpenSSH server service (ssh or sshd) is running and listening.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "19535637-6d7d-518b-aaf2-46b64e2b7247",
+    "filename": "Linux/Collector Tasks/Check - Third Party Patch Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Third Party Patch Status",
+    "description": "Counts installed packages with pending updates (apt, dnf, yum or zypper) and warns or alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "300",
+    "syntax": "Environment: UPDATES_WARN=1  Warning when at least this many packages have updates (0 = never)\nEnvironment: UPDATES_ALERT=50  Alert when at least this many packages have updates (0 = never)\nEnvironment: SECURITY_ALERT=Yes  Yes = alert when any security update is pending (apt and dnf only)\nEnvironment: MAX_LIST=50  Maximum number of pending packages to list in the output",
+    "env_vars": [
+      "UPDATES_WARN=1",
+      "UPDATES_ALERT=50",
+      "SECURITY_ALERT=Yes",
+      "MAX_LIST=50"
+    ]
+  },
+  {
+    "guid": "bc3a8a5a-d6ae-58f1-a03d-321a335ca22a",
+    "filename": "Linux/Collector Tasks/Collect - CPU Info.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - CPU Info",
+    "description": "Prints the CPU model, socket/core/thread counts and architecture on one line.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "c03b4873-3b24-5b5f-b1cb-304674d0c28c",
+    "filename": "Linux/Collector Tasks/Collect - Disk Layout.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Disk Layout",
+    "description": "Prints the block device tree with size, type, filesystem, mount point and usage.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "a80a1c37-0b10-5b94-b871-5f31bf597492",
+    "filename": "Linux/Collector Tasks/Collect - Kernel Version.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Kernel Version",
+    "description": "Prints the running kernel release.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "10"
+  },
+  {
+    "guid": "b059cfb9-eed4-5bc3-8095-1a92996c605b",
+    "filename": "Linux/Collector Tasks/Collect - Memory Info.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Memory Info",
+    "description": "Prints total RAM, available RAM and swap size on one line.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "10"
+  },
+  {
+    "guid": "dbb52483-7a4a-5baa-9dd7-f906c77de620",
+    "filename": "Linux/Collector Tasks/Collect - Running Services.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Running Services",
+    "description": "Prints the names of all running systemd services, one per line.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "2d2a4e14-d3a8-5241-a936-9803b489443e",
+    "filename": "Linux/Collector Tasks/Collect - SSH Port.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - SSH Port",
+    "description": "Prints the TCP port(s) the OpenSSH server is configured to listen on.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "7b202537-4f2d-5330-8f71-da4d79fc803f",
+    "filename": "Linux/Collector Tasks/Collect - Timezone.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Timezone",
+    "description": "Prints the system timezone name (for example Europe/London).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "10"
+  },
+  {
+    "guid": "0816c724-8e3c-597e-9295-ba77bd5bb759",
+    "filename": "Linux/Collector Tasks/Security - SSH Root Access.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - SSH Root Access",
+    "description": "Reports the effective SSH PermitRootLogin setting and alerts when root can log in with a password.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Security",
+    "default_timeout": "15",
+    "syntax": "Environment: ALLOW_ROOT_KEY_LOGIN=Yes  Yes = key-only root login (prohibit-password) is OK; No = alert on it too",
+    "env_vars": [
+      "ALLOW_ROOT_KEY_LOGIN=Yes"
+    ]
+  },
+  {
+    "guid": "55fb9beb-8300-5078-a5b9-c5ee03ce0548",
+    "filename": "Linux/Collector Tasks/Security - UFW Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - UFW Status",
+    "description": "Checks that the UFW firewall is installed and active, and lists its default policy and rules.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Security",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "c294ec9c-ee80-5dab-934e-830f6c1ce454",
+    "filename": "Linux/Collector Tasks/Software Management - Nala Install Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Nala Install Status",
+    "description": "Reports whether the Nala package manager front-end is installed and installs it if it is missing.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "600",
+    "syntax": "Environment: INSTALL_IF_MISSING=Yes  Yes = install Nala when missing; No = only report",
+    "env_vars": [
+      "INSTALL_IF_MISSING=Yes"
+    ]
+  },
+  {
+    "guid": "02f8d98d-0963-504a-af63-528ec8a37f8e",
+    "filename": "Linux/Collector Tasks/Software Management - Unattended Upgrades Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Unattended Upgrades Status",
+    "description": "Ensures unattended-upgrades is installed and enabled for automatic security updates, and reports its state.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "600",
+    "syntax": "Environment: ENABLE_AUTO_UPGRADES=Yes  Yes = install and enable when missing; No = only report",
+    "env_vars": [
+      "ENABLE_AUTO_UPGRADES=Yes"
+    ]
+  },
+  {
+    "guid": "0254ecdc-6c7c-5755-b5fc-a7d23ec833de",
+    "filename": "Linux/Crontab/Cron - ClamScan Entry.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Cron - ClamScan Entry",
+    "description": "Adds (or updates) a root cron job that runs a scheduled ClamAV scan and logs infected files.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Cron",
+    "default_timeout": "30",
+    "syntax": "Environment: CLAMSCAN_SCHEDULE=0 1 * * *  Cron schedule: five fields or a macro such as @daily\nEnvironment: CLAMSCAN_PATH=/  Directory to scan recursively\nEnvironment: CLAMSCAN_LOG=/var/log/clamav/clamscan-cron.log  Log file the scan appends to",
+    "env_vars": [
+      "CLAMSCAN_SCHEDULE=0 1 * * *",
+      "CLAMSCAN_PATH=/",
+      "CLAMSCAN_LOG=/var/log/clamav/clamscan-cron.log"
+    ]
+  },
+  {
+    "guid": "2ea9c990-bde0-5707-b0e4-af1bc6bc70dc",
+    "filename": "Linux/Crontab/Cron - Disk Clean Entry.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Cron - Disk Clean Entry",
+    "description": "Adds (or updates) a root cron job that cleans the package cache, removes unused packages and vacuums the journal.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Cron",
+    "default_timeout": "30",
+    "syntax": "Environment: DISK_CLEAN_SCHEDULE=0 3 * * 0  Cron schedule: five fields or a macro such as @daily\nEnvironment: JOURNAL_MAX_TIME=14d  Journal entries older than this are removed by the job\nEnvironment: DISK_CLEAN_LOG=/var/log/rmm-disk-clean.log  Log file the job appends to",
+    "env_vars": [
+      "DISK_CLEAN_SCHEDULE=0 3 * * 0",
+      "JOURNAL_MAX_TIME=14d",
+      "DISK_CLEAN_LOG=/var/log/rmm-disk-clean.log"
+    ]
+  },
+  {
+    "guid": "a26fdf90-355d-581b-a32b-427239d1eb21",
+    "filename": "Linux/Crontab/Cron - Nala Update Entry.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Cron - Nala Update Entry",
+    "description": "Adds (or updates) a root cron job that runs an unattended 'nala upgrade' on a schedule.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Cron",
+    "default_timeout": "30",
+    "syntax": "Environment: NALA_SCHEDULE=0 2 * * 0  Cron schedule: five fields or a macro such as @daily\nEnvironment: NALA_LOG=/var/log/rmm-nala-upgrade.log  Log file the job appends to",
+    "env_vars": [
+      "NALA_SCHEDULE=0 2 * * 0",
+      "NALA_LOG=/var/log/rmm-nala-upgrade.log"
+    ]
+  },
+  {
+    "guid": "4e3b8804-3c53-5682-9b11-42e1d195ac29",
+    "filename": "Linux/Crontab/Cron - Weekly Reboot Entry.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Cron - Weekly Reboot Entry",
+    "description": "Adds (or updates) a root cron job that reboots the machine on a schedule (weekly by default).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Cron",
+    "default_timeout": "30",
+    "syntax": "Environment: REBOOT_SCHEDULE=0 3 * * 0  Cron schedule: five fields or a macro such as @daily",
+    "env_vars": [
+      "REBOOT_SCHEDULE=0 3 * * 0"
+    ]
+  },
+  {
+    "guid": "8d6da514-d720-5ca1-9316-bcca77968b60",
+    "filename": "Linux/Customization/Customize - Global Bashrc.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Customize - Global Bashrc",
+    "description": "Installs a shared bash prompt, aliases and helper functions for all users and sources it from the global bashrc.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Customize",
+    "default_timeout": "30",
+    "syntax": "Environment: CUSTOM_FILE=/etc/bash.bashrc.custom  File that holds the customisations (overwritten on each run)\nEnvironment: BACKUP_DIR=/etc/bash_backup  Where the global bashrc is backed up before it is changed",
+    "env_vars": [
+      "CUSTOM_FILE=/etc/bash.bashrc.custom",
+      "BACKUP_DIR=/etc/bash_backup"
+    ]
+  },
+  {
+    "guid": "852b07d8-a38b-5926-9fa2-0028ba52e0aa",
+    "filename": "Linux/Maintenance/Maintain - Clear User Cache.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Clear User Cache",
+    "description": "Empties ~/.cache for every local user (and optionally root) and reports the space freed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "600",
+    "syntax": "Environment: CACHE_MIN_AGE_DAYS=0  Only delete cache files not modified for this many days (0 = everything)\nEnvironment: INCLUDE_ROOT=Yes  Yes = also clear /root/.cache",
+    "env_vars": [
+      "CACHE_MIN_AGE_DAYS=0",
+      "INCLUDE_ROOT=Yes"
+    ]
+  },
+  {
+    "guid": "6b2a384e-8f75-5802-a54f-95b01bdbc8bf",
+    "filename": "Linux/Maintenance/Maintain - Disk Clean.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Disk Clean",
+    "description": "Cleans the package cache, removes unused packages, vacuums the journal and old temp files, and reports the space freed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "900",
+    "syntax": "Environment: AUTOREMOVE=Yes  Yes = remove packages that are no longer needed\nEnvironment: JOURNAL_MAX_TIME=7d  Remove journal entries older than this (empty = skip)\nEnvironment: TMP_MAX_AGE_DAYS=10  Remove files in /tmp and /var/tmp not accessed for this many days (0 = skip)",
+    "env_vars": [
+      "AUTOREMOVE=Yes",
+      "JOURNAL_MAX_TIME=7d",
+      "TMP_MAX_AGE_DAYS=10"
+    ]
+  },
+  {
+    "guid": "dc4ac3ea-297a-539f-a8bd-d80200caeba1",
+    "filename": "Linux/Maintenance/Maintain - Docker Clean.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Docker Clean",
+    "description": "Prunes stopped containers, dangling images, unused networks and build cache (optionally volumes) and reports space reclaimed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "900",
+    "syntax": "Environment: PRUNE_UNTIL=24h  Only prune objects older than this (empty = any age; not applied to volumes)\nEnvironment: PRUNE_ALL_IMAGES=No  Yes = remove all unused images, not just dangling ones\nEnvironment: PRUNE_VOLUMES=No  Yes = also remove unused anonymous volumes (data loss risk)\nEnvironment: PRUNE_BUILD_CACHE=Yes  Yes = also remove unused build cache",
+    "env_vars": [
+      "PRUNE_UNTIL=24h",
+      "PRUNE_ALL_IMAGES=No",
+      "PRUNE_VOLUMES=No",
+      "PRUNE_BUILD_CACHE=Yes"
+    ]
+  },
+  {
+    "guid": "9d97a875-f2e4-5d84-900b-b3bbd5f3b8e9",
+    "filename": "Linux/Maintenance/Maintain - Journald Vacuum.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Journald Vacuum",
+    "description": "Trims the systemd journal to a maximum size and age and reports the space freed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "300",
+    "syntax": "Environment: MAX_SIZE=500M  Shrink archived journal files to this total size (empty = no size limit)\nEnvironment: MAX_TIME=30days  Remove archived journal entries older than this (empty = no age limit)",
+    "env_vars": [
+      "MAX_SIZE=500M",
+      "MAX_TIME=30days"
+    ]
+  },
+  {
+    "guid": "eb35a3f6-bb94-5042-bc38-2b9665cbdfaf",
+    "filename": "Linux/Maintenance/Maintain - Kernel Prune.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Kernel Prune",
+    "description": "Removes old kernel packages, always keeping the running kernel, any newer kernel and the KEEP most recent older ones.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "1800",
+    "syntax": "Environment: KEEP=2  Number of older kernels to keep in addition to the running kernel (minimum 1 on dnf)",
+    "env_vars": [
+      "KEEP=2"
+    ]
+  },
+  {
+    "guid": "096d2d08-7f5d-5e14-8993-9d89e97c8a99",
+    "filename": "Linux/Maintenance/Maintain - Rotate Old Logs.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Rotate Old Logs",
+    "description": "Compresses log files that have not changed for a while and deletes old compressed logs, then reports the space freed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "900",
+    "syntax": "Environment: LOG_DIR=/var/log  Directory to process (recursively, same filesystem only)\nEnvironment: COMPRESS_AFTER_DAYS=7  Gzip *.log and rotated *.log.N files not modified for this many days\nEnvironment: DELETE_AFTER_DAYS=30  Delete *.gz logs not modified for this many days (0 = never delete)",
+    "env_vars": [
+      "LOG_DIR=/var/log",
+      "COMPRESS_AFTER_DAYS=7",
+      "DELETE_AFTER_DAYS=30"
+    ]
+  },
+  {
+    "guid": "d2c0f665-7208-57aa-b8c4-54575788ca9f",
+    "filename": "Linux/Maintenance/Maintain - Trim SSD.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Trim SSD",
+    "description": "Runs fstrim on every mounted filesystem that supports discard and reports how much was trimmed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Maintain",
+    "default_timeout": "1800"
+  },
+  {
+    "guid": "5d8a012e-7141-5a2a-81a9-0eb7373dbf6f",
+    "filename": "Linux/Monitoring/Agent - MeshAgent Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - MeshAgent Status",
+    "description": "Checks that the MeshCentral agent (MeshAgent) service is installed and running, and restarts it if it is down.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "60",
+    "syntax": "Environment: MESH_SERVICE=meshagent.service  systemd unit name of the agent\nEnvironment: AUTO_RESTART=1  Set to 0 to only report, without attempting a restart\nEnvironment: RESTART_WAIT=15  Seconds to wait for the service to come up after a restart",
+    "env_vars": [
+      "MESH_SERVICE=meshagent.service",
+      "AUTO_RESTART=1",
+      "RESTART_WAIT=15"
+    ]
+  },
+  {
+    "guid": "2bf35add-1517-5d77-b6a0-870fa0115977",
+    "filename": "Linux/Monitoring/Agent - Patchmon Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Patchmon Status",
+    "description": "Checks that the PatchMon agent is installed and its service is running, and restarts the service if it is down.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "60",
+    "syntax": "Environment: PATCHMON_SERVICE=patchmon-agent.service  systemd unit name of the agent\nEnvironment: AUTO_RESTART=1  Set to 0 to only report, without attempting a restart\nEnvironment: RESTART_WAIT=15  Seconds to wait for the service to come up after a restart",
+    "env_vars": [
+      "PATCHMON_SERVICE=patchmon-agent.service",
+      "AUTO_RESTART=1",
+      "RESTART_WAIT=15"
+    ]
+  },
+  {
+    "guid": "87e8e380-9c47-577f-b53f-b0136260c38d",
+    "filename": "Linux/Monitoring/Agent - Remotely Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Remotely Status",
+    "description": "Checks that the Remotely agent service is installed and running, and restarts it if it is down.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "60",
+    "syntax": "Environment: REMOTELY_SERVICE=remotely-agent.service  systemd unit name of the agent\nEnvironment: AUTO_RESTART=1  Set to 0 to only report, without attempting a restart\nEnvironment: RESTART_WAIT=15  Seconds to wait for the service to come up after a restart",
+    "env_vars": [
+      "REMOTELY_SERVICE=remotely-agent.service",
+      "AUTO_RESTART=1",
+      "RESTART_WAIT=15"
+    ]
+  },
+  {
+    "guid": "300f3ba1-9395-5778-81ed-4d318cb5d2d7",
+    "filename": "Linux/Monitoring/Agent - Wazuh Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Wazuh Status",
+    "description": "Checks that the Wazuh agent service is installed and running, and restarts it if it is down.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "60",
+    "syntax": "Environment: WAZUH_SERVICE=wazuh-agent.service  systemd unit name of the agent\nEnvironment: AUTO_RESTART=1  Set to 0 to only report, without attempting a restart\nEnvironment: RESTART_WAIT=15  Seconds to wait for the service to come up after a restart",
+    "env_vars": [
+      "WAZUH_SERVICE=wazuh-agent.service",
+      "AUTO_RESTART=1",
+      "RESTART_WAIT=15"
+    ]
+  },
+  {
+    "guid": "2fae582a-f6e1-5a4c-889f-803b18ed38e5",
+    "filename": "Linux/Monitoring/Audit - Cron Integrity.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Cron Integrity",
+    "description": "Compares all system and user cron jobs against a saved baseline and alerts on any change, showing the diff.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "60",
+    "syntax": "Environment: CRON_BASELINE=/var/lib/rmm-scripts/cron-baseline.txt  Baseline snapshot file (created on first run)\nEnvironment: CRON_REFRESH=0  Set to 1 to accept the current cron jobs as the new baseline\nEnvironment: CRON_DIFF_LINES=50  Maximum diff lines to print",
+    "env_vars": [
+      "CRON_BASELINE=/var/lib/rmm-scripts/cron-baseline.txt",
+      "CRON_REFRESH=0",
+      "CRON_DIFF_LINES=50"
+    ]
+  },
+  {
+    "guid": "12c2c307-42af-5c3e-bd7c-48633ac683e0",
+    "filename": "Linux/Monitoring/Audit - Docker Stale Images.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Docker Stale Images",
+    "description": "Lists Docker images older than the configured age plus dangling images, and warns when too many stale images pile up.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "60",
+    "syntax": "Environment: IMAGE_STALE_DAYS=30  Images created more than this many days ago count as stale\nEnvironment: IMAGE_STALE_WARN=5  Warn when more than this many stale images exist",
+    "env_vars": [
+      "IMAGE_STALE_DAYS=30",
+      "IMAGE_STALE_WARN=5"
+    ]
+  },
+  {
+    "guid": "83107981-ee66-5185-9ef4-a66c443027a5",
+    "filename": "Linux/Monitoring/Check - DNS Resolution Latency.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - DNS Resolution Latency",
+    "description": "Resolves a list of hostnames through the system resolver and alerts on failures or slow lookups.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: HOSTS=google.com,cloudflare.com,github.com  Hostnames to resolve (comma or space separated)\nEnvironment: DNS_LATENCY_WARN=300  Warning threshold per lookup (ms)\nEnvironment: DNS_LATENCY_ALERT=1000  Alert threshold per lookup (ms)\nEnvironment: DNS_TIMEOUT=5  Give up on a lookup after this many seconds",
+    "env_vars": [
+      "HOSTS=google.com,cloudflare.com,github.com",
+      "DNS_LATENCY_WARN=300",
+      "DNS_LATENCY_ALERT=1000",
+      "DNS_TIMEOUT=5"
+    ]
+  },
+  {
+    "guid": "eff9ae5a-e571-52d0-8539-f802533b0ad1",
+    "filename": "Linux/Monitoring/Check - Disk Space.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Disk Space",
+    "description": "Checks usage of every local filesystem and alerts when any is above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: DISK_WARN=80  Warning threshold (% used)\nEnvironment: DISK_ALERT=90  Alert threshold (% used)",
+    "env_vars": [
+      "DISK_WARN=80",
+      "DISK_ALERT=90"
+    ]
+  },
+  {
+    "guid": "9f03e538-49af-574d-82b6-4791dc10d134",
+    "filename": "Linux/Monitoring/Check - Fail2ban Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Fail2ban Status",
+    "description": "Checks that the fail2ban service is running with at least one jail and lists banned IP counts per jail.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: FAIL2BAN_REQUIRED=0  Set to 1 to alert when fail2ban is not installed instead of skipping",
+    "env_vars": [
+      "FAIL2BAN_REQUIRED=0"
+    ]
+  },
+  {
+    "guid": "b5271834-aa0c-504c-93bf-4b53a85d4d5d",
+    "filename": "Linux/Monitoring/Check - Last Reboot.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Last Reboot",
+    "description": "Reports the last boot time and uptime, alerts when uptime exceeds the thresholds and warns when a reboot is pending.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: UPTIME_WARN_DAYS=60  Warning threshold (days since last reboot)\nEnvironment: UPTIME_ALERT_DAYS=90  Alert threshold (days since last reboot)\nEnvironment: CHECK_REBOOT_REQUIRED=1  Set to 0 to ignore pending-reboot flags from package updates",
+    "env_vars": [
+      "UPTIME_WARN_DAYS=60",
+      "UPTIME_ALERT_DAYS=90",
+      "CHECK_REBOOT_REQUIRED=1"
+    ]
+  },
+  {
+    "guid": "d82ad57f-7dd3-5c56-9083-2c3e6bf6fa47",
+    "filename": "Linux/Monitoring/Check - NFS Mounts.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - NFS Mounts",
+    "description": "Verifies every mounted NFS share responds and that NFS shares listed in /etc/fstab are mounted.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: NFS_TIMEOUT=5  Seconds to wait for a mount to respond before calling it stale\nEnvironment: NFS_CHECK_FSTAB=1  Set to 0 to skip checking that fstab NFS entries are mounted",
+    "env_vars": [
+      "NFS_TIMEOUT=5",
+      "NFS_CHECK_FSTAB=1"
+    ]
+  },
+  {
+    "guid": "6d4174a8-9756-5498-9875-40b7d224535b",
+    "filename": "Linux/Monitoring/Check - NTP Sync.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - NTP Sync",
+    "description": "Verifies the system clock is synchronised via chrony, ntpd or systemd-timesyncd and warns when the offset is large.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: NTP_OFFSET_WARN_MS=500  Warning threshold for clock offset (ms, chrony/ntpd only)\nEnvironment: NTP_OFFSET_ALERT_MS=5000  Alert threshold for clock offset (ms, chrony/ntpd only)",
+    "env_vars": [
+      "NTP_OFFSET_WARN_MS=500",
+      "NTP_OFFSET_ALERT_MS=5000"
+    ]
+  },
+  {
+    "guid": "e9b46dbd-1fc2-5bd4-9997-21c8d32c38b5",
+    "filename": "Linux/Monitoring/Check - Orphan Zombie Processes.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Orphan Zombie Processes",
+    "description": "Counts zombie processes and orphaned terminal processes, and lists them with their parents when above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: ZOMBIE_WARN=1  Warn when more than this many zombie processes exist\nEnvironment: ZOMBIE_ALERT=20  Alert when more than this many zombie processes exist\nEnvironment: ORPHAN_WARN=5  Warn when more than this many orphaned terminal processes exist",
+    "env_vars": [
+      "ZOMBIE_WARN=1",
+      "ZOMBIE_ALERT=20",
+      "ORPHAN_WARN=5"
+    ]
+  },
+  {
+    "guid": "47d3bbc7-cac7-53c6-9770-a2495b603a4f",
+    "filename": "Linux/Monitoring/Check - Pending Reboot.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Pending Reboot",
+    "description": "Reports whether the system needs a reboot (reboot-required flags, needs-restarting, newer kernel installed) and lists the reasons.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "782e5295-17e2-5a64-ab84-8e18aacb0a4f",
+    "filename": "Linux/Monitoring/Check - Root Filesystem Usage.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Root Filesystem Usage",
+    "description": "Checks space and inode usage of the root (/) filesystem and alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: ROOT_WARN=75  Warning threshold (% space or inodes used)\nEnvironment: ROOT_ALERT=90  Alert threshold (% space or inodes used)",
+    "env_vars": [
+      "ROOT_WARN=75",
+      "ROOT_ALERT=90"
+    ]
+  },
+  {
+    "guid": "3e10df35-e499-59bd-bbe4-09ff43910493",
+    "filename": "Linux/Monitoring/Check - SSL Cert Expiry.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - SSL Cert Expiry",
+    "description": "Scans local certificate files (skipping CA roots) and alerts on certificates that are expired or expire soon.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "120",
+    "syntax": "Environment: CERT_PATHS=/etc/ssl/certs,/etc/letsencrypt/live,/etc/pki/tls/certs,/etc/nginx,/etc/apache2,/etc/httpd  Folders to scan (comma separated)\nEnvironment: WARN_DAYS=30  Warn when a certificate expires within this many days\nEnvironment: ALERT_DAYS=7  Alert when a certificate expires within this many days (expired always alerts)\nEnvironment: INCLUDE_CA=0  Set to 1 to also check CA certificates (e.g. the system trust store)",
+    "env_vars": [
+      "CERT_PATHS=/etc/ssl/certs,/etc/letsencrypt/live,/etc/pki/tls/certs,/etc/nginx,/etc/apache2,/etc/httpd",
+      "WARN_DAYS=30",
+      "ALERT_DAYS=7",
+      "INCLUDE_CA=0"
+    ]
+  },
+  {
+    "guid": "dff03b50-111e-51b5-ad8e-10be155b0611",
+    "filename": "Linux/Monitoring/Monitor - Active SSH Sessions.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Active SSH Sessions",
+    "description": "Counts established inbound SSH connections, lists the remote addresses and logged-in users, and alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: SSH_PORT=22  Port sshd listens on\nEnvironment: SSH_SESSIONS_WARN=5  Warn when more than this many sessions are open\nEnvironment: SSH_SESSIONS_ALERT=10  Alert when more than this many sessions are open",
+    "env_vars": [
+      "SSH_PORT=22",
+      "SSH_SESSIONS_WARN=5",
+      "SSH_SESSIONS_ALERT=10"
+    ]
+  },
+  {
+    "guid": "71ac65cf-f744-5748-afc0-756947123b76",
+    "filename": "Linux/Monitoring/Monitor - CPU Temperature.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - CPU Temperature",
+    "description": "Reads CPU temperature sensors from the kernel (or lm-sensors) and alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: CPU_TEMP_WARN=70  Warning threshold (degrees C)\nEnvironment: CPU_TEMP_ALERT=85  Alert threshold (degrees C)",
+    "env_vars": [
+      "CPU_TEMP_WARN=70",
+      "CPU_TEMP_ALERT=85"
+    ]
+  },
+  {
+    "guid": "fa2e04d7-5754-5dcc-aa08-bec567d7ae75",
+    "filename": "Linux/Monitoring/Monitor - CPU Usage.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - CPU Usage",
+    "description": "Samples overall CPU utilisation from /proc/stat over a short interval and alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: CPU_WARN=65  Warning threshold (% busy)\nEnvironment: CPU_ALERT=85  Alert threshold (% busy)\nEnvironment: CPU_SAMPLE_SECONDS=5  Length of the sample (seconds)",
+    "env_vars": [
+      "CPU_WARN=65",
+      "CPU_ALERT=85",
+      "CPU_SAMPLE_SECONDS=5"
+    ]
+  },
+  {
+    "guid": "2d0f511b-e524-5621-812f-cf941afddc3b",
+    "filename": "Linux/Monitoring/Monitor - Disk IO Activity.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Disk IO Activity",
+    "description": "Samples /proc/diskstats over a short interval and reports per-disk throughput and busy time, alerting when a disk is saturated.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: IO_UTIL_WARN=80  Warning threshold (% of time a disk was busy)\nEnvironment: IO_UTIL_ALERT=95  Alert threshold (% of time a disk was busy)\nEnvironment: IO_SAMPLE_SECONDS=5  Length of the sample (seconds)",
+    "env_vars": [
+      "IO_UTIL_WARN=80",
+      "IO_UTIL_ALERT=95",
+      "IO_SAMPLE_SECONDS=5"
+    ]
+  },
+  {
+    "guid": "39289673-b39a-542b-89c0-255775aea0ed",
+    "filename": "Linux/Monitoring/Monitor - Docker Container Health.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Docker Container Health",
+    "description": "Reports health status and restart counts of Docker containers, alerting on unhealthy or crash-looping containers.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: UNHEALTHY_WARN=1  Alert when at least this many containers are unhealthy, restarting or dead\nEnvironment: RESTART_WARN=5  Warn when a container has restarted at least this many times",
+    "env_vars": [
+      "UNHEALTHY_WARN=1",
+      "RESTART_WARN=5"
+    ]
+  },
+  {
+    "guid": "72a0e815-7194-552d-bb0a-a515137cdc4f",
+    "filename": "Linux/Monitoring/Monitor - Journald Error Rate.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Journald Error Rate",
+    "description": "Counts error-or-worse journal entries in a recent time window, alerts above the thresholds and shows the noisiest sources.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: ERROR_RATE_WARN=50  Warning threshold (entries in the window)\nEnvironment: ERROR_RATE_ALERT=200  Alert threshold (entries in the window)\nEnvironment: ERROR_RATE_HOURS=1  Time window to count (hours)",
+    "env_vars": [
+      "ERROR_RATE_WARN=50",
+      "ERROR_RATE_ALERT=200",
+      "ERROR_RATE_HOURS=1"
+    ]
+  },
+  {
+    "guid": "03a13451-3a8d-5ecd-b42f-7093a926c64a",
+    "filename": "Linux/Monitoring/Monitor - Load Average.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Load Average",
+    "description": "Compares the 5-minute load average per CPU core against the thresholds and alerts when the system is overloaded.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: LOAD_WARN=1.0  Warning threshold (5-minute load per CPU core)\nEnvironment: LOAD_ALERT=2.0  Alert threshold (5-minute load per CPU core)",
+    "env_vars": [
+      "LOAD_WARN=1.0",
+      "LOAD_ALERT=2.0"
+    ]
+  },
+  {
+    "guid": "8f737731-ddbe-5311-9f99-d6517272248a",
+    "filename": "Linux/Monitoring/Monitor - Network Bandwidth.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Network Bandwidth",
+    "description": "Samples receive/transmit throughput on an interface and alerts when it exceeds a share of link speed or a fixed Mbit/s limit.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: IFACE=  Interface to measure (default: the interface of the default route)\nEnvironment: NET_SAMPLE_SECONDS=5  Length of the sample (seconds)\nEnvironment: NET_UTIL_WARN=80  Warning threshold (% of link speed, when the speed is known)\nEnvironment: NET_UTIL_ALERT=95  Alert threshold (% of link speed, when the speed is known)\nEnvironment: NET_WARN_MBPS=0  Warning threshold in Mbit/s for either direction (0 = off)\nEnvironment: NET_ALERT_MBPS=0  Alert threshold in Mbit/s for either direction (0 = off)",
+    "env_vars": [
+      "IFACE=",
+      "NET_SAMPLE_SECONDS=5",
+      "NET_UTIL_WARN=80",
+      "NET_UTIL_ALERT=95",
+      "NET_WARN_MBPS=0",
+      "NET_ALERT_MBPS=0"
+    ]
+  },
+  {
+    "guid": "d1e5986d-d11c-5245-b829-fcbeab853c28",
+    "filename": "Linux/Monitoring/Monitor - OOM Kill Events.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - OOM Kill Events",
+    "description": "Searches the kernel log for out-of-memory kills in a recent time window and alerts when any are found.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: HOURS=1  Time window to search (hours)",
+    "env_vars": [
+      "HOURS=1"
+    ]
+  },
+  {
+    "guid": "5a81d11b-a0e8-5179-a32e-d022c9acc629",
+    "filename": "Linux/Monitoring/Monitor - Open File Descriptors.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Open File Descriptors",
+    "description": "Compares system-wide open file handles with the kernel limit and alerts above the thresholds, listing the top consumers.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: FD_WARN=75  Warning threshold (% of fs.file-max)\nEnvironment: FD_ALERT=90  Alert threshold (% of fs.file-max)",
+    "env_vars": [
+      "FD_WARN=75",
+      "FD_ALERT=90"
+    ]
+  },
+  {
+    "guid": "4b904d1d-fbe8-57a0-bf78-fc5d3e3a4a81",
+    "filename": "Linux/Monitoring/Monitor - Process Snapshot.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Process Snapshot",
+    "description": "Lists the top processes by CPU and memory and warns when a single process exceeds the CPU or memory thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: PROC_COUNT=10  Number of processes to list in each table\nEnvironment: PROC_CPU_WARN=90  Warn when one process uses at least this much CPU (% of one core, 0 = off)\nEnvironment: PROC_MEM_WARN=50  Warn when one process uses at least this much RAM (% of total, 0 = off)",
+    "env_vars": [
+      "PROC_COUNT=10",
+      "PROC_CPU_WARN=90",
+      "PROC_MEM_WARN=50"
+    ]
+  },
+  {
+    "guid": "022db343-d11f-5a3c-945b-1562cd2619d7",
+    "filename": "Linux/Monitoring/Monitor - RAM Usage.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - RAM Usage",
+    "description": "Reports memory in use (total minus available, so cache is not counted) and alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: RAM_WARN=65  Warning threshold (% used)\nEnvironment: RAM_ALERT=85  Alert threshold (% used)",
+    "env_vars": [
+      "RAM_WARN=65",
+      "RAM_ALERT=85"
+    ]
+  },
+  {
+    "guid": "a0211501-df7f-59a3-bd6d-7a08f828e8af",
+    "filename": "Linux/Monitoring/Monitor - Swap Usage.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Swap Usage",
+    "description": "Reports swap usage and alerts above the thresholds, listing the processes holding the most swap.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: SWAP_WARN=50  Warning threshold (% used)\nEnvironment: SWAP_ALERT=80  Alert threshold (% used)",
+    "env_vars": [
+      "SWAP_WARN=50",
+      "SWAP_ALERT=80"
+    ]
+  },
+  {
+    "guid": "13470aa2-7fa0-5832-ac60-bd09db45f825",
+    "filename": "Linux/Monitoring/Monitor - Systemd Failed Units.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Systemd Failed Units",
+    "description": "Lists systemd units in the failed state, ignoring any configured exceptions, and alerts when one or more are found.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: FAILED_UNITS_IGNORE=  Units to ignore (comma separated, shell globs allowed, e.g. snapd*.service)",
+    "env_vars": [
+      "FAILED_UNITS_IGNORE="
+    ]
+  },
+  {
+    "guid": "c5e1c5ee-e1f4-5faf-a649-3962b1786211",
+    "filename": "Linux/Monitoring/Monitor - Uptime Trend.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Uptime Trend",
+    "description": "Records each boot seen in a small state file and alerts when the host has rebooted too often within the time window.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: UPTIME_LOG_PATH=/var/lib/rmm-scripts/uptime-trend.log  State file of observed boots\nEnvironment: REBOOT_THRESHOLD=3  Alert when at least this many boots happened within the window\nEnvironment: REBOOT_WINDOW_HOURS=24  Time window to count boots in (hours)\nEnvironment: UPTIME_LOG_DAYS=30  Days of history to keep in the state file",
+    "env_vars": [
+      "UPTIME_LOG_PATH=/var/lib/rmm-scripts/uptime-trend.log",
+      "REBOOT_THRESHOLD=3",
+      "REBOOT_WINDOW_HOURS=24",
+      "UPTIME_LOG_DAYS=30"
+    ]
+  },
+  {
+    "guid": "9f66c5d8-325c-51d6-911d-5f8a67391b19",
+    "filename": "Linux/Network/Check - Duplicate IPs.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Duplicate IPs",
+    "description": "Runs ARP duplicate address detection for every IPv4 address on active interfaces and alerts on conflicts.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: DAD_COUNT=2  ARP probes sent per address\nEnvironment: EXCLUDE_IFACES=^(lo|docker|veth|br-|virbr|tun|tap|wg|cali|flannel|cni)  Regex of interface names to skip",
+    "env_vars": [
+      "DAD_COUNT=2",
+      "EXCLUDE_IFACES=^(lo|docker|veth|br-|virbr|tun|tap|wg|cali|flannel|cni)"
+    ]
+  },
+  {
+    "guid": "7d8658fc-54f9-52c0-9751-39ddb6ed789c",
+    "filename": "Linux/Network/Check - Gateway Reachability.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Gateway Reachability",
+    "description": "Pings the default gateway and alerts when it is unreachable or warns on packet loss.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: PING_COUNT=3  Number of pings to send\nEnvironment: PING_TIMEOUT=2  Seconds to wait for each reply",
+    "env_vars": [
+      "PING_COUNT=3",
+      "PING_TIMEOUT=2"
+    ]
+  },
+  {
+    "guid": "ba1ef15b-db82-57a6-bde5-341d69955cd7",
+    "filename": "Linux/Network/Check - Internet Connectivity.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Internet Connectivity",
+    "description": "Pings a list of internet hosts (resolving names first) and alerts when none, or warns when some, are reachable.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: CHECK_HOSTS=1.1.1.1,8.8.8.8,google.com  Comma or space separated hosts to test\nEnvironment: PING_COUNT=2  Pings per host\nEnvironment: PING_TIMEOUT=2  Seconds to wait for each reply",
+    "env_vars": [
+      "CHECK_HOSTS=1.1.1.1,8.8.8.8,google.com",
+      "PING_COUNT=2",
+      "PING_TIMEOUT=2"
+    ]
+  },
+  {
+    "guid": "9cd34635-5d68-5a44-a95d-b1506f469090",
+    "filename": "Linux/Network/Monitor - Internet Speed.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Internet Speed",
+    "description": "Runs a speed test (Ookla speedtest or speedtest-cli) and alerts when download/upload fall below the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "180",
+    "syntax": "Environment: DOWN_WARN_MBPS=0  Warning below this download speed in Mbit/s (0 disables)\nEnvironment: DOWN_ALERT_MBPS=0  Alert below this download speed in Mbit/s (0 disables)\nEnvironment: UP_WARN_MBPS=0  Warning below this upload speed in Mbit/s (0 disables)\nEnvironment: UP_ALERT_MBPS=0  Alert below this upload speed in Mbit/s (0 disables)",
+    "env_vars": [
+      "DOWN_WARN_MBPS=0",
+      "DOWN_ALERT_MBPS=0",
+      "UP_WARN_MBPS=0",
+      "UP_ALERT_MBPS=0"
+    ]
+  },
+  {
+    "guid": "87700643-af02-5b18-8eb0-5a34ff4153c8",
+    "filename": "Linux/Network/Network - ARP Table.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - ARP Table",
+    "description": "Lists the IPv4/IPv6 neighbour (ARP/NDP) table with a count of reachable and failed entries.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "b2cda792-0bbb-5940-ac73-b5e1d042c32d",
+    "filename": "Linux/Network/Network - Disable IPv6.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Disable IPv6",
+    "description": "Disables IPv6 at runtime and persistently via sysctl, refusing if the host would lose its only connectivity.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "30",
+    "syntax": "Environment: IPV6_PERSIST=1  Also write /etc/sysctl.d/99-disable-ipv6.conf so the change survives reboot (1/0)\nEnvironment: IPV6_FORCE=0  Disable even when there is no IPv4 default route or SSH sessions use IPv6 (1/0)",
+    "env_vars": [
+      "IPV6_PERSIST=1",
+      "IPV6_FORCE=0"
+    ]
+  },
+  {
+    "guid": "be2724bb-c68e-5014-95f3-5e86c0610c7c",
+    "filename": "Linux/Network/Network - Docker Networks Inspect.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Docker Networks Inspect",
+    "description": "Summarises every Docker network with its driver, subnet, gateway and attached containers.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "60",
+    "syntax": "Environment: DOCKER_NET_FULL=0  Also print the full JSON from docker network inspect (1/0)",
+    "env_vars": [
+      "DOCKER_NET_FULL=0"
+    ]
+  },
+  {
+    "guid": "7ba439d0-d97c-54ec-8045-b8a7328d53a1",
+    "filename": "Linux/Network/Network - Interfaces Summary.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Interfaces Summary",
+    "description": "Lists network interfaces with state, MAC, MTU, speed and IP addresses.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "15",
+    "syntax": "Environment: SHOW_DOWN=0  Include interfaces that are down (1/0)\nEnvironment: HIDE_IFACES=^veth  Regex of interface names to leave out of the table (empty = show all)",
+    "env_vars": [
+      "SHOW_DOWN=0",
+      "HIDE_IFACES=^veth"
+    ]
+  },
+  {
+    "guid": "16207881-b739-550d-ae70-d2fdcf5c0c2c",
+    "filename": "Linux/Network/Network - Port Scan.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Port Scan",
+    "description": "Lists listening ports on this host or scans the configured targets for open TCP ports (nmap, or bash fallback).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "300",
+    "syntax": "Environment: SCAN_TARGETS=localhost  Comma or space separated hosts/IPs to scan (localhost lists local listeners)\nEnvironment: SCAN_PORTS=  Ports for remote scans, e.g. 22,80,443 or 1-1024 (empty = nmap top 1000 / common list)\nEnvironment: SCAN_TIMEOUT=1  Seconds per port for the bash fallback scanner",
+    "env_vars": [
+      "SCAN_TARGETS=localhost",
+      "SCAN_PORTS=",
+      "SCAN_TIMEOUT=1"
+    ]
+  },
+  {
+    "guid": "ff4758fb-d693-5975-af71-55bf5ab54298",
+    "filename": "Linux/Network/Network - Reset Interfaces.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Reset Interfaces",
+    "description": "Bounces (down/up) physical network interfaces via the active network manager and restores lost routes afterwards.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "120",
+    "syntax": "Environment: RESET_IFACES=  Space separated interfaces to reset (empty = all physical interfaces that are up)\nEnvironment: EXCLUDE_IFACES=^(lo|docker|veth|br-|virbr|tun|tap|wg|cali|flannel|cni)  Regex of interface names never reset\nEnvironment: RESET_DELAY=2  Seconds to keep each interface down\nEnvironment: RESET_WAIT=20  Seconds to wait for an interface to come back up",
+    "env_vars": [
+      "RESET_IFACES=",
+      "EXCLUDE_IFACES=^(lo|docker|veth|br-|virbr|tun|tap|wg|cali|flannel|cni)",
+      "RESET_DELAY=2",
+      "RESET_WAIT=20"
+    ]
+  },
+  {
+    "guid": "5ff4f5e1-a2d4-5e25-8cac-f16aa780675e",
+    "filename": "Linux/Network/Network - Routes.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Routes",
+    "description": "Shows the IPv4 and IPv6 routing tables and warns when there is no default route.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "614c5cd1-b203-57dd-ab22-87e5c8acae5d",
+    "filename": "Linux/Network/Network - Show DNS.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show DNS",
+    "description": "Shows the configured DNS servers and search domains (resolv.conf, systemd-resolved, NetworkManager) and optionally tests resolution.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "30",
+    "syntax": "Environment: DNS_TEST_NAME=  Host name to resolve as a test (empty = no test)",
+    "env_vars": [
+      "DNS_TEST_NAME="
+    ]
+  },
+  {
+    "guid": "d06dca2f-4ebc-5456-8ceb-2a68a1129e71",
+    "filename": "Linux/Network/Network - Show Listening UDP.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show Listening UDP",
+    "description": "Lists all bound UDP sockets with their local address and owning process.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "9d837d03-4608-5936-aea7-07385a877242",
+    "filename": "Linux/Network/Network - Show Open Connections.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show Open Connections",
+    "description": "Lists established TCP connections with remote address and process, plus the busiest remote hosts.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "15",
+    "syntax": "Environment: TOP_REMOTE=10  Number of top remote hosts to summarise",
+    "env_vars": [
+      "TOP_REMOTE=10"
+    ]
+  },
+  {
+    "guid": "3cc3eb75-e259-5c0c-81f5-bc509a9b39db",
+    "filename": "Linux/Network/Network - Traceroute Default GW.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Traceroute Default GW",
+    "description": "Traces the route to the default gateway (or a configured target) with traceroute or tracepath.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Network",
+    "default_timeout": "90",
+    "syntax": "Environment: TRACE_TARGET=  Host to trace to (empty = the default gateway)\nEnvironment: MAX_HOPS=5  Maximum number of hops",
+    "env_vars": [
+      "TRACE_TARGET=",
+      "MAX_HOPS=5"
+    ]
+  },
+  {
+    "guid": "1a645825-7259-5448-817f-b957909f4353",
+    "filename": "Linux/Network/Security - Firewall Status.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Firewall Status",
+    "description": "Detects the active firewall (UFW, firewalld, nftables or iptables), shows its rules and alerts when none is active.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "df671987-4616-5fa4-9119-7da6404060c1",
+    "filename": "Linux/OS Scripts/Settings - DNS Nameservers.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Settings - DNS Nameservers",
+    "description": "Sets the system DNS servers via systemd-resolved, NetworkManager or /etc/resolv.conf (whichever manages DNS) and shows the result.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Settings",
+    "default_timeout": "60",
+    "syntax": "Environment: NAMESERVERS=1.1.1.1,8.8.8.8  DNS servers to use, separated by commas or spaces (IPv4 or IPv6)",
+    "env_vars": [
+      "NAMESERVERS=1.1.1.1,8.8.8.8"
+    ]
+  },
+  {
+    "guid": "0d0b4851-036f-59db-a59d-925d845aef08",
+    "filename": "Linux/OS Scripts/Software Management - OS Update.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - OS Update",
+    "description": "Installs all pending OS package updates non-interactively (apt/nala or dnf/yum), logs the run and reports whether a reboot is needed.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "3600",
+    "syntax": "Environment: USE_NALA=Yes  Yes = use Nala instead of apt-get when it is installed\nEnvironment: FULL_UPGRADE=No  Yes = apt full-upgrade (may remove packages); No = upgrade with new dependencies\nEnvironment: AUTOREMOVE=Yes  Yes = remove packages that are no longer needed afterwards\nEnvironment: REBOOT_IF_REQUIRED=No  Yes = schedule a reboot when updates require one\nEnvironment: REBOOT_DELAY_MIN=5  Minutes to wait before that reboot\nEnvironment: LOG_FILE=/var/log/rmm-os-update.log  Full package manager output is appended here",
+    "env_vars": [
+      "USE_NALA=Yes",
+      "FULL_UPGRADE=No",
+      "AUTOREMOVE=Yes",
+      "REBOOT_IF_REQUIRED=No",
+      "REBOOT_DELAY_MIN=5",
+      "LOG_FILE=/var/log/rmm-os-update.log"
+    ]
+  },
+  {
+    "guid": "b077a2b8-b290-5722-82d8-bc6a16f0b785",
+    "filename": "Linux/Security/Access/Audit - Sudo Users.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Sudo Users",
+    "description": "Lists accounts with root-level access (UID 0, sudo/wheel/admin group members, users named in sudoers) and flags unexpected ones.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: SUDO_ALLOWED_USERS=  Space or comma separated accounts expected to have sudo (empty = report only)",
+    "env_vars": [
+      "SUDO_ALLOWED_USERS="
+    ]
+  },
+  {
+    "guid": "9a6fe00f-d065-59a5-a0f4-f745cfc9cba1",
+    "filename": "Linux/Security/Access/Audit - Sudoers Config.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Sudoers Config",
+    "description": "Validates sudoers syntax and file permissions, lists all rules including drop-ins, and warns on NOPASSWD rules not in the allowed list.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: SUDOERS_NOPASSWD_ALLOWED=  Space or comma separated users/%groups allowed to have NOPASSWD rules",
+    "env_vars": [
+      "SUDOERS_NOPASSWD_ALLOWED="
+    ]
+  },
+  {
+    "guid": "4510d411-8dc5-59b6-a27f-3957a1dc2a4f",
+    "filename": "Linux/Security/Audit/Audit - Basic System.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Basic System",
+    "description": "Scores 10 baseline security controls (SSH, firewall, auto-updates, fail2ban, MAC, files, /tmp, passwords, UID 0) and warns on a low score.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "300",
+    "syntax": "Environment: AUDIT_WARN_SCORE=7  Warning when the score is below this (out of 10)\nEnvironment: AUDIT_ALERT_SCORE=4  Alert when the score is below this (out of 10)\nEnvironment: AUDIT_MIN_PASSLEN=8  Minimum acceptable password length policy\nEnvironment: AUDIT_SCAN_TIMEOUT=120  Seconds allowed for the world-writable file scan",
+    "env_vars": [
+      "AUDIT_WARN_SCORE=7",
+      "AUDIT_ALERT_SCORE=4",
+      "AUDIT_MIN_PASSLEN=8",
+      "AUDIT_SCAN_TIMEOUT=120"
+    ]
+  },
+  {
+    "guid": "86ab1a9a-c3f3-5898-92fe-aced2d2e7a41",
+    "filename": "Linux/Security/Audit/Audit - Docker Exposure.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Docker Exposure",
+    "description": "Reports container ports published on all interfaces, privileged or host-network containers, docker.sock mounts and an unauthenticated Docker API.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "60",
+    "syntax": "Environment: DOCKER_ALLOWED_PORTS=  Space or comma separated host ports allowed to be published publicly, e.g. 80,443",
+    "env_vars": [
+      "DOCKER_ALLOWED_PORTS="
+    ]
+  },
+  {
+    "guid": "91d06580-0822-580d-b687-c7ede163f464",
+    "filename": "Linux/Security/Audit/Audit - Failed Login Attempts.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Failed Login Attempts",
+    "description": "Counts failed SSH/login attempts in the lookback window (journal or auth log) and lists the top source addresses.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "120",
+    "syntax": "Environment: FAILED_LOGIN_WARN=10  Warning when more failed attempts than this\nEnvironment: FAILED_LOGIN_ALERT=100  Alert when more failed attempts than this\nEnvironment: LOOKBACK_HOURS=24  Hours of logs to examine (journal only; log files are read whole)\nEnvironment: TOP_SOURCES=10  Number of top source addresses to list",
+    "env_vars": [
+      "FAILED_LOGIN_WARN=10",
+      "FAILED_LOGIN_ALERT=100",
+      "LOOKBACK_HOURS=24",
+      "TOP_SOURCES=10"
+    ]
+  },
+  {
+    "guid": "f5341461-67ad-5541-8585-a5fe7e0278f1",
+    "filename": "Linux/Security/Audit/Audit - Listening Services.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Listening Services",
+    "description": "Lists services listening on non-loopback addresses with their process and warns on ports not in the allowed list.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: LISTEN_ALLOWED_PORTS=22  Space or comma separated ports expected to be exposed\nEnvironment: LISTEN_INCLUDE_UDP=0  Also audit UDP sockets (1/0)",
+    "env_vars": [
+      "LISTEN_ALLOWED_PORTS=22",
+      "LISTEN_INCLUDE_UDP=0"
+    ]
+  },
+  {
+    "guid": "964420f8-8edb-58a1-a572-0ebd1ef0396c",
+    "filename": "Linux/Security/Audit/Audit - Login History.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Login History",
+    "description": "Shows logged-in users and recent logins, and warns when root has logged in remotely.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: LOGIN_HISTORY_COUNT=20  Number of recent logins to show",
+    "env_vars": [
+      "LOGIN_HISTORY_COUNT=20"
+    ]
+  },
+  {
+    "guid": "6abff068-9c34-5f2d-b41c-f52406669c92",
+    "filename": "Linux/Security/Audit/Audit - Open Ports Diff.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Open Ports Diff",
+    "description": "Compares listening TCP ports against a stored baseline and warns on newly opened ports (creates the baseline on first run).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: KNOWN_PORTS_FILE=/var/log/known_ports.txt  Baseline file of known listening ports\nEnvironment: PORTS_BASELINE_UPDATE=1  Accept new ports into the baseline after reporting them (1/0)\nEnvironment: PORTS_IGNORE=  Space or comma separated ports never reported (e.g. ephemeral app ports)",
+    "env_vars": [
+      "KNOWN_PORTS_FILE=/var/log/known_ports.txt",
+      "PORTS_BASELINE_UPDATE=1",
+      "PORTS_IGNORE="
+    ]
+  },
+  {
+    "guid": "89083c13-3488-564e-98b7-282ed0a8d804",
+    "filename": "Linux/Security/Audit/Audit - Open SUID Binaries.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Open SUID Binaries",
+    "description": "Lists SUID/SGID binaries on local filesystems and warns on any that are not in the known-safe allowlist.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "300",
+    "syntax": "Environment: SUID_EXTRA_ALLOWED=  Space separated extra paths to treat as known-safe\nEnvironment: SUID_SCAN_PATHS=/  Space separated directories to scan (each stays on its own filesystem)\nEnvironment: SCAN_TIMEOUT=240  Seconds allowed for the filesystem scan",
+    "env_vars": [
+      "SUID_EXTRA_ALLOWED=",
+      "SUID_SCAN_PATHS=/",
+      "SCAN_TIMEOUT=240"
+    ]
+  },
+  {
+    "guid": "65a5b7af-2a28-57e1-a91e-c4fad58db644",
+    "filename": "Linux/Security/Audit/Audit - Passwd Shadow Permissions.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Passwd Shadow Permissions",
+    "description": "Verifies ownership and permissions of /etc/passwd, /etc/group, /etc/shadow and /etc/gshadow and alerts when they are too open.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "f92a9ab3-224d-516f-883e-c629db4b4007",
+    "filename": "Linux/Security/Audit/Audit - SSH Config.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - SSH Config",
+    "description": "Checks the effective sshd configuration (sshd -T, falling back to the config files) for insecure settings.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: SSH_MAX_AUTH_TRIES=6  Warn when MaxAuthTries is above this\nEnvironment: SSH_ALLOW_PASSWORD=0  Do not flag PasswordAuthentication yes (1/0)",
+    "env_vars": [
+      "SSH_MAX_AUTH_TRIES=6",
+      "SSH_ALLOW_PASSWORD=0"
+    ]
+  },
+  {
+    "guid": "916e3356-1c7c-59a1-adca-75da3a114ea8",
+    "filename": "Linux/Security/Audit/Audit - SUID SGID Files.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - SUID SGID Files",
+    "description": "Finds SUID/SGID files outside the standard system directories (e.g. in /home, /tmp, /opt) and alerts when any exist.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "300",
+    "syntax": "Environment: SUID_EXPECTED_PATHS=/bin,/sbin,/usr/bin,/usr/sbin,/usr/lib,/usr/lib64,/usr/libexec  Comma or space separated directories where SUID/SGID files are expected\nEnvironment: SUID_SCAN_PATHS=/  Space separated directories to scan (each stays on its own filesystem)\nEnvironment: SCAN_TIMEOUT=240  Seconds allowed for the filesystem scan",
+    "env_vars": [
+      "SUID_EXPECTED_PATHS=/bin,/sbin,/usr/bin,/usr/sbin,/usr/lib,/usr/lib64,/usr/libexec",
+      "SUID_SCAN_PATHS=/",
+      "SCAN_TIMEOUT=240"
+    ]
+  },
+  {
+    "guid": "cc34735d-8b2d-522e-a59a-592225ddd670",
+    "filename": "Linux/Security/Audit/Audit - Unowned Files.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Unowned Files",
+    "description": "Finds files whose owner or group no longer exists on local filesystems (container storage excluded) and warns when any are found.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "360",
+    "syntax": "Environment: UNOWNED_SCAN_PATHS=/  Space separated directories to scan (each stays on its own filesystem)\nEnvironment: UNOWNED_EXCLUDE=/var/lib/docker,/var/lib/containers,/var/lib/lxc,/var/lib/lxd,/snap  Comma or space separated paths to skip\nEnvironment: UNOWNED_MAX_LIST=50  Maximum number of files to list\nEnvironment: SCAN_TIMEOUT=300  Seconds allowed for the filesystem scan",
+    "env_vars": [
+      "UNOWNED_SCAN_PATHS=/",
+      "UNOWNED_EXCLUDE=/var/lib/docker,/var/lib/containers,/var/lib/lxc,/var/lib/lxd,/snap",
+      "UNOWNED_MAX_LIST=50",
+      "SCAN_TIMEOUT=300"
+    ]
+  },
+  {
+    "guid": "58476fd8-ddb6-5973-8ed5-00cfb91e54b4",
+    "filename": "Linux/Security/Audit/Audit - Users Overview.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Users Overview",
+    "description": "Lists local accounts with UID, home, shell and password status, and alerts on extra UID 0 accounts or empty passwords.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: SHOW_SYSTEM_ACCOUNTS=0  Also list system accounts without a login shell (1/0)",
+    "env_vars": [
+      "SHOW_SYSTEM_ACCOUNTS=0"
+    ]
+  },
+  {
+    "guid": "3121b68b-477a-587b-8e5b-f6ed7886fbbf",
+    "filename": "Linux/Security/Audit/Audit - World Writable Files.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - World Writable Files",
+    "description": "Finds world-writable files (and directories missing the sticky bit) on local filesystems and warns when any are found.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Audit",
+    "default_timeout": "360",
+    "syntax": "Environment: WW_SCAN_PATHS=/  Space separated directories to scan (each stays on its own filesystem)\nEnvironment: WW_EXCLUDE=/tmp,/var/tmp,/dev/shm,/var/lib/docker,/var/lib/containers,/snap  Comma or space separated paths to skip\nEnvironment: WW_MAX_LIST=100  Maximum number of entries to list\nEnvironment: SCAN_TIMEOUT=300  Seconds allowed for the filesystem scan",
+    "env_vars": [
+      "WW_SCAN_PATHS=/",
+      "WW_EXCLUDE=/tmp,/var/tmp,/dev/shm,/var/lib/docker,/var/lib/containers,/snap",
+      "WW_MAX_LIST=100",
+      "SCAN_TIMEOUT=300"
+    ]
+  },
+  {
+    "guid": "beb6bbc9-13bb-50e7-8aad-c83c9d5f07ba",
+    "filename": "Linux/Security/UFW/Security - UFW Provision.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - UFW Provision",
+    "description": "Installs UFW if needed, always allows the active SSH port(s), adds the configured allow rules and enables the firewall.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Security",
+    "default_timeout": "300",
+    "syntax": "Environment: UFW_ALLOW=ssh,http,https  Comma or space separated ports/services to allow, e.g. 22/tcp,443,8000:8010/tcp\nEnvironment: UFW_DEFAULT_INCOMING=deny  Default policy for incoming traffic (deny, reject or allow)\nEnvironment: ALLOW_EPEL=1  On RHEL-family hosts, install epel-release if UFW is not available (1/0)",
+    "env_vars": [
+      "UFW_ALLOW=ssh,http,https",
+      "UFW_DEFAULT_INCOMING=deny",
+      "ALLOW_EPEL=1"
+    ]
+  },
+  {
+    "guid": "b85a6f49-0b31-5069-acac-e320faf115b7",
+    "filename": "Linux/Software Management/Check - Broken Packages.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Broken Packages",
+    "description": "Checks the package database for broken dependencies and half-installed packages (apt/dpkg or dnf/rpm).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "120"
+  },
+  {
+    "guid": "e6dc73b8-91d9-585d-9bec-0204ef091ffe",
+    "filename": "Linux/Software Management/Check - Held Packages.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Held Packages",
+    "description": "Lists packages held or version-locked (apt-mark hold / dnf versionlock) and warns when any are not in the allowed list.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: HELD_ALLOWED=  Space separated package names that are expected to be held",
+    "env_vars": [
+      "HELD_ALLOWED="
+    ]
+  },
+  {
+    "guid": "bd5eda19-0e42-5fe6-987a-315d4e8a42cc",
+    "filename": "Linux/Software Management/Check - Pending Security Updates.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Pending Security Updates",
+    "description": "Counts pending security updates (apt, dnf/yum or zypper) and alerts above the thresholds. Refreshes stale apt package lists only.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "300",
+    "syntax": "Environment: SEC_UPDATES_WARN=1  Warning when at least this many security updates are pending\nEnvironment: SEC_UPDATES_ALERT=10  Alert when at least this many security updates are pending\nEnvironment: APT_MAX_LIST_AGE_HOURS=24  apt only: run 'apt-get update' first if package lists are older than this (0 = never refresh)",
+    "env_vars": [
+      "SEC_UPDATES_WARN=1",
+      "SEC_UPDATES_ALERT=10",
+      "APT_MAX_LIST_AGE_HOURS=24"
+    ]
+  },
+  {
+    "guid": "089d39f4-d687-5b22-a4b0-8d1fa4ce0b46",
+    "filename": "Linux/Software Management/Check - Repository Health.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Repository Health",
+    "description": "Refreshes package metadata (apt-get update / dnf makecache) and alerts on unreachable or failing repositories.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "300"
+  },
+  {
+    "guid": "c5fcf0e9-0169-51d1-b060-c717af6fbb68",
+    "filename": "Linux/Software Management/Monitor - Outdated Packages.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Outdated Packages",
+    "description": "Counts packages with pending updates (and how many are security updates) and alerts above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Monitor",
+    "default_timeout": "300",
+    "syntax": "Environment: OUTDATED_WARN=10  Warning when more than this many updates are pending\nEnvironment: OUTDATED_ALERT=50  Alert when more than this many updates are pending\nEnvironment: REFRESH_INDEX=1  Refresh package metadata first (1/0)\nEnvironment: LIST_PACKAGES=1  Print the list of upgradable packages (1/0)",
+    "env_vars": [
+      "OUTDATED_WARN=10",
+      "OUTDATED_ALERT=50",
+      "REFRESH_INDEX=1",
+      "LIST_PACKAGES=1"
+    ]
+  },
+  {
+    "guid": "d747042c-3282-5d1c-8719-d4f134eddc57",
+    "filename": "Linux/Software Management/Software Management - Install ClamAV.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Install ClamAV",
+    "description": "Installs the ClamAV scanner and signature updater (optionally the clamd daemon) non-interactively with apt or dnf.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "900",
+    "syntax": "Environment: CLAMAV_DAEMON=0  Also install and enable the clamd daemon (1/0)\nEnvironment: ALLOW_EPEL=1  On RHEL-family hosts, install epel-release if ClamAV is not available (1/0)",
+    "env_vars": [
+      "CLAMAV_DAEMON=0",
+      "ALLOW_EPEL=1"
+    ]
+  },
+  {
+    "guid": "ef1cb41a-3afb-5fd6-9ddf-930f0bb0165d",
+    "filename": "Linux/Software Management/Software Management - Install Fail2ban.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Install Fail2ban",
+    "description": "Installs fail2ban with apt or dnf, enables an SSH jail when none is configured, and starts the service.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "600",
+    "syntax": "Environment: F2B_SSHD_JAIL=1  Create /etc/fail2ban/jail.d/sshd.local when no sshd jail is configured (1/0)\nEnvironment: ALLOW_EPEL=1  On RHEL-family hosts, install epel-release if fail2ban is not available (1/0)",
+    "env_vars": [
+      "F2B_SSHD_JAIL=1",
+      "ALLOW_EPEL=1"
+    ]
+  },
+  {
+    "guid": "abc02523-ed54-5da7-8c99-605457e94802",
+    "filename": "Linux/Software Management/Software Management - Install Lynis.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Install Lynis",
+    "description": "Installs the Lynis security auditing tool from the CISOfy repository (or distro packages) with apt or dnf.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "600",
+    "syntax": "Environment: LYNIS_SOURCE=cisofy  cisofy (official repo, latest version) or distro (OS repositories / EPEL)",
+    "env_vars": [
+      "LYNIS_SOURCE=cisofy"
+    ]
+  },
+  {
+    "guid": "93de5eac-0852-506b-99c1-0802467f5de1",
+    "filename": "Linux/Software Management/Software Management - Install Nala.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Install Nala",
+    "description": "Installs the Nala apt front-end non-interactively on Debian/Ubuntu hosts.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "600"
+  },
+  {
+    "guid": "5abd30f3-04f0-540a-a68b-293cb93acfb4",
+    "filename": "Linux/Software Management/Software Management - List Snap Flatpak.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - List Snap Flatpak",
+    "description": "Lists installed Snap and Flatpak packages with versions.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "d0612624-ccaf-5c23-948c-435b3d70f157",
+    "filename": "Linux/Software Management/Software Management - Third Party Repos List.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Third Party Repos List",
+    "description": "Lists enabled package repositories (apt or dnf) and marks those that are not official distribution sources.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Software Management",
+    "default_timeout": "60",
+    "syntax": "Environment: OFFICIAL_REPO_PATTERN=  Extended regex of URLs/repo IDs treated as official (empty = built-in Debian/Ubuntu/RHEL list)",
+    "env_vars": [
+      "OFFICIAL_REPO_PATTERN="
+    ]
+  },
+  {
+    "guid": "f6d1991d-7158-5980-9eae-fb8fa666e3d1",
+    "filename": "Linux/Storage/Check - Inode Usage.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Inode Usage",
+    "description": "Checks inode usage of every local filesystem and alerts when any is above the thresholds.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: INODE_WARN=80  Warning threshold (% inodes used)\nEnvironment: INODE_ALERT=90  Alert threshold (% inodes used)",
+    "env_vars": [
+      "INODE_WARN=80",
+      "INODE_ALERT=90"
+    ]
+  },
+  {
+    "guid": "cd79a4da-6653-5fd8-81f9-778af36e7daa",
+    "filename": "Linux/Storage/Check - RAID Health.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - RAID Health",
+    "description": "Checks every mdadm software RAID array for degraded or failed members and resync/recovery in progress.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "d51af35e-6c09-5ecb-a0cd-da9b6c71c34a",
+    "filename": "Linux/Storage/Check - SMART Disk Health.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - SMART Disk Health",
+    "description": "Reads SMART health, sector/media error counters, NVMe wear and temperature for every SATA, SAS and NVMe disk.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "120",
+    "syntax": "Environment: SMART_TEMP_WARN=55  Warning threshold for drive temperature (Celsius)\nEnvironment: SMART_NVME_WEAR_WARN=80  Warning threshold for NVMe 'Percentage Used' (%)",
+    "env_vars": [
+      "SMART_TEMP_WARN=55",
+      "SMART_NVME_WEAR_WARN=80"
+    ]
+  },
+  {
+    "guid": "34633017-754a-5b40-b8fd-68195ca1a510",
+    "filename": "Linux/Storage/Check - ZFS Pool Health.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - ZFS Pool Health",
+    "description": "Checks every ZFS pool for health state, capacity, device/data errors and last scrub age.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: ZFS_CAP_WARN=80  Warning threshold (% capacity used)\nEnvironment: ZFS_CAP_ALERT=90  Alert threshold (% capacity used)\nEnvironment: ZFS_SCRUB_MAX_DAYS=35  Warn when the last completed scrub is older than this (days, 0 = off)",
+    "env_vars": [
+      "ZFS_CAP_WARN=80",
+      "ZFS_CAP_ALERT=90",
+      "ZFS_SCRUB_MAX_DAYS=35"
+    ]
+  },
+  {
+    "guid": "db57eb0e-ff0e-527d-bcf0-fc8ba597f3f6",
+    "filename": "Linux/TRMM Agent/Agent - TRMM Update.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - TRMM Update",
+    "description": "Starts a detached update of the Tactical RMM Linux agent using the community LinuxRMM-Script, outside the agent's own service.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "120",
+    "syntax": "Environment: UPDATE_SCRIPT_URL=https://raw.githubusercontent.com/netvolt/LinuxRMM-Script/532c2fa6ac22f7c887c18a6a4541c03e982d4b6a/rmmagent-linux.sh  HTTPS URL of the update script\nEnvironment: UPDATE_SCRIPT_SHA256=111aab0a7c54f670ff706c62861d42d0d2e718275cd310d242e2cee730ea56c5  Required SHA-256 of the update script (set together with UPDATE_SCRIPT_URL)\nEnvironment: UPDATE_LOG=/var/log/rmm-agent-update.log  Log file for the detached update",
+    "env_vars": [
+      "UPDATE_SCRIPT_URL=https://raw.githubusercontent.com/netvolt/LinuxRMM-Script/532c2fa6ac22f7c887c18a6a4541c03e982d4b6a/rmmagent-linux.sh",
+      "UPDATE_SCRIPT_SHA256=111aab0a7c54f670ff706c62861d42d0d2e718275cd310d242e2cee730ea56c5",
+      "UPDATE_LOG=/var/log/rmm-agent-update.log"
+    ]
+  },
+  {
+    "guid": "3a722e32-a6b6-5950-a6a0-8d9a793ac07a",
+    "filename": "Linux/TRMM Agent/Collect - TRMM Agent Version.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - TRMM Agent Version",
+    "description": "Prints the installed Tactical RMM agent version (for a custom field).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15",
+    "syntax": "Environment: AGENT_BIN=/usr/local/bin/rmmagent  Path to the Tactical RMM agent binary",
+    "env_vars": [
+      "AGENT_BIN=/usr/local/bin/rmmagent"
+    ]
+  },
+  {
+    "guid": "1fe20394-beeb-5d73-9971-c724c0df2083",
+    "filename": "Linux/Wazuh Agent/Agent - Wazuh Install.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Wazuh Install",
+    "description": "Installs and enrols the Wazuh agent from the signed Wazuh repository (apt or dnf/yum), or verifies an existing install and its group.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "900",
+    "syntax": "Environment: WAZUH_MANAGER=  Required. Wazuh manager address(es), comma-separated (legacy name: wazuh_url)\nEnvironment: WAZUH_AGENT_GROUP=default  Enrolment group(s), comma-separated (legacy name: Wazuhgroup)\nEnvironment: WAZUH_VERSION=4.14.1-1  Agent package version to install (must not be newer than the manager)\nEnvironment: WAZUH_REGISTRATION_PASSWORD=  Optional enrolment password (secret; never printed)\nEnvironment: WAZUH_AGENT_NAME=  Optional agent name (default: the hostname)\nEnvironment: WAZUH_GPG_FINGERPRINT=0DCFCA5547B19D2A6099506096B3EE5F29111145  Expected Wazuh signing key fingerprint",
+    "env_vars": [
+      "WAZUH_MANAGER=",
+      "WAZUH_AGENT_GROUP=default",
+      "WAZUH_VERSION=4.14.1-1",
+      "WAZUH_REGISTRATION_PASSWORD=",
+      "WAZUH_AGENT_NAME=",
+      "WAZUH_GPG_FINGERPRINT=0DCFCA5547B19D2A6099506096B3EE5F29111145"
+    ]
+  },
+  {
+    "guid": "c5cfb85b-77ca-5020-a15f-3ce2bb3b9727",
+    "filename": "Linux/Wazuh Agent/Agent - Wazuh Update Server.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Wazuh Update Server",
+    "description": "Points the Wazuh agent at a new manager address in ossec.conf (with a backup) and restarts the agent.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "120",
+    "syntax": "Environment: SERVER_ADDRESS=  Required. New Wazuh manager hostname or IP address",
+    "env_vars": [
+      "SERVER_ADDRESS="
+    ]
+  },
+  {
+    "guid": "19d976ca-2c18-58c5-a730-443c92e28823",
+    "filename": "Linux/Wazuh Agent/Agent - Wazuh Update.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Wazuh Update",
+    "description": "Upgrades an installed Wazuh agent to a given version from the signed Wazuh repository and confirms it is running.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Agent",
+    "default_timeout": "900",
+    "syntax": "Environment: WA_VERSION=  Required. Target agent version, e.g. 4.14.1-1 (must not be newer than the manager)\nEnvironment: WAZUH_GPG_FINGERPRINT=0DCFCA5547B19D2A6099506096B3EE5F29111145  Expected Wazuh signing key fingerprint",
+    "env_vars": [
+      "WA_VERSION=",
+      "WAZUH_GPG_FINGERPRINT=0DCFCA5547B19D2A6099506096B3EE5F29111145"
+    ]
+  },
+  {
+    "guid": "e592382e-1343-5bac-8a95-e1d039dd1191",
+    "filename": "Linux/Wazuh Agent/Collect - Wazuh Agent Group.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Agent Group",
+    "description": "Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "29bdb071-b462-5f7a-a40c-523fb5020c82",
+    "filename": "Linux/Wazuh Agent/Collect - Wazuh Agent Version.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Agent Version",
+    "description": "Prints the installed Wazuh agent version (for a custom field).",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "d39c98fb-c455-5949-9e0e-12bdc401d991",
+    "filename": "Windows/Batch/Audit - Local Admins (Including Domain).bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Local Admins (Including Domain)",
+    "description": "Lists members of the local Administrators group, including domain users and groups, minus the excluded built-in accounts.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Audit",
+    "default_timeout": "30",
+    "syntax": "Environment: EXCLUDE_USERS=Administrator,Guest,DefaultAccount,WDAGUtilityAccount  Comma-separated account names to leave out",
+    "env_vars": [
+      "EXCLUDE_USERS=Administrator,Guest,DefaultAccount,WDAGUtilityAccount"
+    ]
+  },
+  {
+    "guid": "ac824dce-6356-56da-b15d-339dc5c32692",
+    "filename": "Windows/Batch/Check - Disk Space.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Disk Space",
+    "description": "Reports free space on a drive and alerts when it drops below the minimum number of GB free.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: DRIVE=C:  Drive letter to check\nEnvironment: MIN_FREE_GB=10  Alert below this many GB free",
+    "env_vars": [
+      "DRIVE=C:",
+      "MIN_FREE_GB=10"
+    ]
+  },
+  {
+    "guid": "8a5317e2-835a-55ef-aae4-f03ccb87c027",
+    "filename": "Windows/Batch/Check - Multi Host Ping Test.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Multi Host Ping Test",
+    "description": "Pings each configured host and alerts when none respond, or warns when only some respond.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: PING_HOSTS=8.8.8.8,1.1.1.1,google.com  Comma-separated hosts to ping\nEnvironment: PING_COUNT=2  Echo requests sent to each host",
+    "env_vars": [
+      "PING_HOSTS=8.8.8.8,1.1.1.1,google.com",
+      "PING_COUNT=2"
+    ]
+  },
+  {
+    "guid": "c6109801-4a47-590e-a496-60281ab08ecf",
+    "filename": "Windows/Batch/Collect - Installed Programs.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Installed Programs",
+    "description": "Lists installed programs and versions from the machine-wide 64-bit and 32-bit Uninstall registry keys.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "120"
+  },
+  {
+    "guid": "6e73aef2-13e8-5185-befd-f2506aaed880",
+    "filename": "Windows/Batch/Collect - Network Drives.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Network Drives",
+    "description": "Lists persistent mapped network drives for every loaded user profile, plus mappings in the current (SYSTEM) session.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "7a7265ae-9f75-5e69-8d38-15069580b86a",
+    "filename": "Windows/Batch/Collect - Network Interfaces.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Network Interfaces",
+    "description": "Prints the full IP configuration of every network interface (ipconfig /all).",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "c76e68f2-958d-5fb9-9035-93f39f3b7985",
+    "filename": "Windows/Batch/Collect - Open Network Connections.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Open Network Connections",
+    "description": "Lists all TCP and UDP connections and listening ports with the owning process ID (netstat -ano).",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "3db5babb-936b-5b63-a7d9-a38eaab866df",
+    "filename": "Windows/Batch/Collect - Open Ports.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Open Ports",
+    "description": "Lists listening TCP ports and bound UDP ports with the owning process ID.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "5a6a7d39-d1cc-5acb-a001-f8c713a07cbe",
+    "filename": "Windows/Batch/Collect - System Info.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - System Info",
+    "description": "Prints key system details (host name, OS, memory, processor, domain, boot time) from systeminfo.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "120"
+  },
+  {
+    "guid": "fe7c8a89-a9f7-5826-a01f-14a98bbe5628",
+    "filename": "Windows/Batch/Maintain - Clear Temp Files.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Clear Temp Files",
+    "description": "Deletes files and folders in the Windows and SYSTEM profile temp folders (optionally every user's); skips locked files and links.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "600",
+    "syntax": "Environment: INCLUDE_USER_TEMP=0  Set to 1 to also clean C:\\Users\\*\\AppData\\Local\\Temp (user-writable; links there are removed, never followed)",
+    "env_vars": [
+      "INCLUDE_USER_TEMP=0"
+    ]
+  },
+  {
+    "guid": "b5eba0ff-9a40-593d-a876-dd0f55dd4c9f",
+    "filename": "Windows/Batch/Maintain - Flush DNS Cache.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Flush DNS Cache",
+    "description": "Clears the Windows DNS resolver cache.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "138ca743-adf5-5028-928c-773cead2cfe0",
+    "filename": "Windows/Batch/Maintain - Restart Print Spooler.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Restart Print Spooler",
+    "description": "Restarts the Print Spooler service, optionally clearing stuck print jobs, and verifies it is running.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "120",
+    "syntax": "Environment: CLEAR_QUEUE=0  Set to 1 to delete all queued print jobs while the spooler is stopped",
+    "env_vars": [
+      "CLEAR_QUEUE=0"
+    ]
+  },
+  {
+    "guid": "e5e98eef-66f5-539e-808f-90dd22d581ee",
+    "filename": "Windows/Batch/Security - Disable Firewall.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Disable Firewall",
+    "description": "WARNING - turns OFF Windows Firewall for all profiles, exposing the machine; only runs when CONFIRM_DISABLE_FIREWALL=YES.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30",
+    "syntax": "Environment: CONFIRM_DISABLE_FIREWALL=NO  Must be set to YES to actually disable the firewall",
+    "env_vars": [
+      "CONFIRM_DISABLE_FIREWALL=NO"
+    ]
+  },
+  {
+    "guid": "5314d217-d579-5229-8ed6-a9a8a8225c73",
+    "filename": "Windows/Batch/Security - Enable Firewall.bat",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Enable Firewall",
+    "description": "Turns Windows Firewall on for the Domain, Private and Public profiles and verifies it.",
+    "shell": "cmd",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "614374b1-a1e9-505d-b4b5-348902548159",
+    "filename": "Windows/Powershell/AV/Software Management - Install Heimdal.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Install Heimdal",
+    "description": "Installs the Heimdal Security agent with the licence key from HEIMDALKEY; skips if Heimdal is already installed.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Software Management",
+    "default_timeout": "900",
+    "syntax": "Environment: HEIMDALKEY=  Heimdal licence key (required, never printed)\nEnvironment: HEIMDAL_SIGNER=*Heimdal*  Wildcard the installer's Authenticode signer subject must match",
+    "env_vars": [
+      "HEIMDALKEY=",
+      "HEIMDAL_SIGNER=*Heimdal*"
+    ]
+  },
+  {
+    "guid": "91c969fd-8da1-587b-9c2f-3d6a6449cc55",
+    "filename": "Windows/Powershell/AV/Software Management - Uninstall Bitdefender GravityZone.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Uninstall Bitdefender GravityZone",
+    "description": "Removes Bitdefender GravityZone Endpoint Security with the official uninstall tool and the uninstall password from REMOVEKEY.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Software Management",
+    "default_timeout": "1200",
+    "syntax": "Environment: REMOVEKEY=  GravityZone uninstall password (required, never printed)\nEnvironment: BITDEFENDER_SIGNER=*Bitdefender*  Wildcard the uninstall tool's Authenticode signer subject must match",
+    "env_vars": [
+      "REMOVEKEY=",
+      "BITDEFENDER_SIGNER=*Bitdefender*"
+    ]
+  },
+  {
+    "guid": "224b9826-1568-5ef4-9bc3-37d725ab1e14",
+    "filename": "Windows/Powershell/Apps/Collect - Installed Software.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Installed Software",
+    "description": "Lists machine-wide installed software from the 64-bit and 32-bit (WOW6432Node) uninstall registry keys.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60",
+    "syntax": "Environment: SOFTWARE_FILTER=  Only list programs whose name contains this text (wildcards allowed)",
+    "env_vars": [
+      "SOFTWARE_FILTER="
+    ]
+  },
+  {
+    "guid": "b9919942-33a6-5548-9af8-7534c0526d73",
+    "filename": "Windows/Powershell/Apps/Software Management - Install MSI From URL.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Software Management - Install MSI From URL",
+    "description": "Downloads an MSI over HTTPS to a protected folder, checks hash and signature, installs it silently with a verbose log and cleans up.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Software Management",
+    "default_timeout": "1800",
+    "syntax": "Environment: MSI_URL=  HTTPS URL of the .msi to install (required)\nEnvironment: MSI_ARGS=/qn /norestart  msiexec switches passed after /i\nEnvironment: MSI_SHA256=  Expected SHA-256 hash of the download; install is refused on mismatch\nEnvironment: MSI_SIGNER=  Required Authenticode signer subject text (e.g. CN=Contoso); needs a Valid signature",
+    "env_vars": [
+      "MSI_URL=",
+      "MSI_ARGS=/qn /norestart",
+      "MSI_SHA256=",
+      "MSI_SIGNER="
+    ]
+  },
+  {
+    "guid": "d45bb3c8-cbb4-5793-8272-c22a3970cd2e",
+    "filename": "Windows/Powershell/Checks/Audit - Failed Logins.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Failed Logins",
+    "description": "Counts failed logon events (4625) in the Security log over a recent window and reports the top accounts and sources.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Audit",
+    "default_timeout": "120",
+    "syntax": "Environment: FAILED_LOGIN_HOURS=24  Look-back window (hours)\nEnvironment: FAILED_LOGIN_WARN=10  Warning at or above this many failed logons\nEnvironment: FAILED_LOGIN_ALERT=20  Alert at or above this many failed logons",
+    "env_vars": [
+      "FAILED_LOGIN_HOURS=24",
+      "FAILED_LOGIN_WARN=10",
+      "FAILED_LOGIN_ALERT=20"
+    ]
+  },
+  {
+    "guid": "e5a4148b-2be2-58c5-979f-19b450b7eb1a",
+    "filename": "Windows/Powershell/Checks/Audit - Group Policy Compliance.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Group Policy Compliance",
+    "description": "Reports when computer Group Policy last applied, the applied GPOs and any client-side extensions that failed.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Audit",
+    "default_timeout": "60",
+    "syntax": "Environment: GPO_MAX_AGE_HOURS=24  Alert when computer policy has not applied for this many hours",
+    "env_vars": [
+      "GPO_MAX_AGE_HOURS=24"
+    ]
+  },
+  {
+    "guid": "52f0d486-e6b2-5af7-bda2-64287c4d1bd5",
+    "filename": "Windows/Powershell/Checks/Audit - Local Admins.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Local Admins",
+    "description": "Lists members of the local Administrators group and warns about any member that is not on the allow-list.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Audit",
+    "default_timeout": "60",
+    "syntax": "Environment: ADMIN_ALLOW=  Comma-separated names or SIDs (wildcards allowed) that may be admins; built-in Administrator and Domain Admins are always allowed",
+    "env_vars": [
+      "ADMIN_ALLOW="
+    ]
+  },
+  {
+    "guid": "a5305b62-0c65-52e9-bf17-e5d4c9b567e9",
+    "filename": "Windows/Powershell/Checks/Audit - Scheduled Tasks.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Audit - Scheduled Tasks",
+    "description": "Lists enabled scheduled tasks outside the \\Microsoft\\ folder and warns about any not on the allow-list.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Audit",
+    "default_timeout": "60",
+    "syntax": "Environment: TASK_ALLOW=MicrosoftEdgeUpdate*,GoogleUpdate*,OneDrive*,TacticalRMM*  Comma-separated task names (wildcards allowed) that are expected",
+    "env_vars": [
+      "TASK_ALLOW=MicrosoftEdgeUpdate*,GoogleUpdate*,OneDrive*,TacticalRMM*"
+    ]
+  },
+  {
+    "guid": "5c470d5f-b1b4-5165-8b93-0dc20f63b784",
+    "filename": "Windows/Powershell/Checks/Check - Antivirus Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Antivirus Status",
+    "description": "Reads antivirus products registered in Windows Security Center and alerts when none is enabled or definitions are out of date.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "0276e0c7-5d50-5234-9a2c-cb799afb62e4",
+    "filename": "Windows/Powershell/Checks/Check - AutoRun Disabled.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - AutoRun Disabled",
+    "description": "Checks the machine AutoRun policy and alerts unless AutoRun is disabled for all drive types (NoDriveTypeAutoRun = 0xFF).",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "5c42fc22-4d72-592b-b619-cd4830777fad",
+    "filename": "Windows/Powershell/Checks/Check - Backup Software Presence.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Backup Software Presence",
+    "description": "Looks for backup software in installed programs and services and alerts when none matching the pattern is found.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: BACKUP_PATTERN=Backup|Veeam|Acronis|ShadowProtect|Datto|Macrium|Carbonite|Altaro|Axcient|Unitrends|Nakivo  Regex matched against program and service names",
+    "env_vars": [
+      "BACKUP_PATTERN=Backup|Veeam|Acronis|ShadowProtect|Datto|Macrium|Carbonite|Altaro|Axcient|Unitrends|Nakivo"
+    ]
+  },
+  {
+    "guid": "88cf3822-ec1f-5271-87b7-1ba1c3becb97",
+    "filename": "Windows/Powershell/Checks/Check - Certificate Expiry.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Certificate Expiry",
+    "description": "Reports certificates in the configured stores that are expired or expiring soon; renewed certificates are ignored.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: CERT_STORES=LocalMachine\\My  Comma-separated certificate stores to scan\nEnvironment: CERT_WARN_DAYS=30  Warning when a certificate expires within this many days\nEnvironment: CERT_ALERT_DAYS=7  Alert when a certificate expires within this many days\nEnvironment: CERT_IGNORE_EXPIRED_DAYS=90  Ignore certificates that expired more than this many days ago (0 = never ignore)",
+    "env_vars": [
+      "CERT_STORES=LocalMachine\\My",
+      "CERT_WARN_DAYS=30",
+      "CERT_ALERT_DAYS=7",
+      "CERT_IGNORE_EXPIRED_DAYS=90"
+    ]
+  },
+  {
+    "guid": "c4b8209f-6d4e-595c-b2a2-67463664278d",
+    "filename": "Windows/Powershell/Checks/Check - Defender ASR Rules.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Defender ASR Rules",
+    "description": "Lists each Microsoft Defender Attack Surface Reduction rule and its mode, and warns when too few or required rules are not in Block.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: ASR_MIN_BLOCK=1  Minimum number of ASR rules that must be in Block mode\nEnvironment: ASR_REQUIRED_GUIDS=  Comma-separated rule GUIDs that must be in Block mode (blank = none)",
+    "env_vars": [
+      "ASR_MIN_BLOCK=1",
+      "ASR_REQUIRED_GUIDS="
+    ]
+  },
+  {
+    "guid": "44cf4dc6-0150-5119-b895-38aad440f882",
+    "filename": "Windows/Powershell/Checks/Check - Domain Connection.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Domain Connection",
+    "description": "Verifies the computer's secure channel to its Active Directory domain and reports the domain controller in use.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "edf107a5-b33e-5080-b0ce-5b5773b74c16",
+    "filename": "Windows/Powershell/Checks/Check - NTP Sync.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - NTP Sync",
+    "description": "Checks that Windows Time is synchronising from an external or domain source and that the last sync is recent.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: NTP_MAX_SYNC_HOURS=24  Warn when the last successful sync is older than this (hours)",
+    "env_vars": [
+      "NTP_MAX_SYNC_HOURS=24"
+    ]
+  },
+  {
+    "guid": "96bebf5f-d988-5015-ade9-41cbc9b8149b",
+    "filename": "Windows/Powershell/Checks/Check - Pending Reboot.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Pending Reboot",
+    "description": "Detects a pending reboot (CBS, Windows Update, file renames, computer rename, domain join, ConfigMgr) and lists the reasons.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: PENDING_REBOOT_ALERT_DAYS=0  Escalate to Alert when a reboot is pending and uptime exceeds this many days (0 = never)\nEnvironment: PENDING_REBOOT_IGNORE_RENAMES=0  Set to 1 to ignore PendingFileRenameOperations (often noisy)",
+    "env_vars": [
+      "PENDING_REBOOT_ALERT_DAYS=0",
+      "PENDING_REBOOT_IGNORE_RENAMES=0"
+    ]
+  },
+  {
+    "guid": "32de8bd8-b0f9-5e46-8b32-0e72c1a0f31c",
+    "filename": "Windows/Powershell/Checks/Check - Pending Third Party Updates.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Pending Third Party Updates",
+    "description": "Uses winget to list installed applications with an available upgrade and warns or alerts above the thresholds.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "300",
+    "syntax": "Environment: UPDATES_WARN=1  Warning at or above this many pending upgrades\nEnvironment: UPDATES_ALERT=10  Alert at or above this many pending upgrades",
+    "env_vars": [
+      "UPDATES_WARN=1",
+      "UPDATES_ALERT=10"
+    ]
+  },
+  {
+    "guid": "0e79d7a0-b39a-5fce-8394-a5919f7be10f",
+    "filename": "Windows/Powershell/Checks/Check - RDP Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - RDP Status",
+    "description": "Reports whether Remote Desktop is enabled, whether NLA is required and the listening port, and alerts on an unexpected or insecure state.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "30",
+    "syntax": "Environment: RDP_EXPECTED=any  Expected RDP state: any, enabled or disabled",
+    "env_vars": [
+      "RDP_EXPECTED=any"
+    ]
+  },
+  {
+    "guid": "0173c616-822a-51fa-976c-168d34dbe951",
+    "filename": "Windows/Powershell/Checks/Check - Recent BSOD Events.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Recent BSOD Events",
+    "description": "Searches the System log for bugcheck (blue screen) reports in a recent window and alerts when any are found.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: BSOD_DAYS=7  Look-back window (days)",
+    "env_vars": [
+      "BSOD_DAYS=7"
+    ]
+  },
+  {
+    "guid": "5e146a92-c320-5c7e-9cbb-f44368a51fd3",
+    "filename": "Windows/Powershell/Checks/Check - Windows 11 Readiness.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Windows 11 Readiness",
+    "description": "Checks Windows 11 hardware requirements (TPM 2.0, Secure Boot, UEFI, RAM, system disk, CPU) and alerts if any fail.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: W11_MIN_RAM_GB=4  Minimum installed RAM (GB)\nEnvironment: W11_MIN_DISK_GB=64  Minimum system disk size (GB)",
+    "env_vars": [
+      "W11_MIN_RAM_GB=4",
+      "W11_MIN_DISK_GB=64"
+    ]
+  },
+  {
+    "guid": "1945adac-de5d-5023-8e2c-50d0c278fc8a",
+    "filename": "Windows/Powershell/Checks/Check - Windows Activation.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Windows Activation",
+    "description": "Reports the Windows license status, alerting when unlicensed or in notification mode and warning while in a grace period.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "90"
+  },
+  {
+    "guid": "aa957244-fba3-5020-8922-fd123ecec109",
+    "filename": "Windows/Powershell/Checks/Check - Windows Update Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Windows Update Status",
+    "description": "Searches Windows Update for pending software updates, alerting on critical updates and warning on any other pending update or required reboot.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "900"
+  },
+  {
+    "guid": "d64d1fa9-3336-55bc-89f1-93002b954af0",
+    "filename": "Windows/Powershell/Checks/Collect - Recently Installed Programs.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Recently Installed Programs",
+    "description": "Lists programs from the machine uninstall registry whose install date falls within the recent window.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60",
+    "syntax": "Environment: INSTALLED_DAYS=30  Look-back window (days)",
+    "env_vars": [
+      "INSTALLED_DAYS=30"
+    ]
+  },
+  {
+    "guid": "f4cf4d76-5f58-5f66-8bb1-79abeb03f0e7",
+    "filename": "Windows/Powershell/Checks/Monitor - CPU Usage.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - CPU Usage",
+    "description": "Averages total CPU utilisation over several samples, alerts above the thresholds and lists the busiest processes.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: CPU_WARN=65  Warning threshold (% average)\nEnvironment: CPU_ALERT=85  Alert threshold (% average)\nEnvironment: CPU_SAMPLES=5  Number of one-second samples to average",
+    "env_vars": [
+      "CPU_WARN=65",
+      "CPU_ALERT=85",
+      "CPU_SAMPLES=5"
+    ]
+  },
+  {
+    "guid": "4f631ca9-0417-58a0-8242-73374ae49bbd",
+    "filename": "Windows/Powershell/Checks/Monitor - Disk IO Activity.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Disk IO Activity",
+    "description": "Samples busy time, queue length and IOPS for each physical disk and alerts when average busy time is above the thresholds.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: DISKIO_WARN=80  Warning threshold (% busy, average)\nEnvironment: DISKIO_ALERT=95  Alert threshold (% busy, average)\nEnvironment: DISKIO_SAMPLES=5  Number of one-second samples to average",
+    "env_vars": [
+      "DISKIO_WARN=80",
+      "DISKIO_ALERT=95",
+      "DISKIO_SAMPLES=5"
+    ]
+  },
+  {
+    "guid": "f9dbbf98-8c01-5e8f-98a6-071423eba356",
+    "filename": "Windows/Powershell/Checks/Monitor - Disk Space.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Disk Space",
+    "description": "Reports usage for every fixed drive and alerts when any drive is above the thresholds.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: DISK_WARN=75  Warning threshold (% used)\nEnvironment: DISK_ALERT=90  Alert threshold (% used)",
+    "env_vars": [
+      "DISK_WARN=75",
+      "DISK_ALERT=90"
+    ]
+  },
+  {
+    "guid": "3ee1267f-63f9-5080-bf8f-ed60f050760e",
+    "filename": "Windows/Powershell/Checks/Monitor - Event Log Error Rate.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Event Log Error Rate",
+    "description": "Counts Critical and Error events in the System and Application logs over a recent window and lists the noisiest sources.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "120",
+    "syntax": "Environment: EVENTLOG_HOURS=1  Look-back window (hours)\nEnvironment: EVENTLOG_WARN=25  Warning at or above this many events\nEnvironment: EVENTLOG_ALERT=50  Alert at or above this many events",
+    "env_vars": [
+      "EVENTLOG_HOURS=1",
+      "EVENTLOG_WARN=25",
+      "EVENTLOG_ALERT=50"
+    ]
+  },
+  {
+    "guid": "2676109f-721a-5b4a-9b5f-730b401623bc",
+    "filename": "Windows/Powershell/Checks/Monitor - Page File Usage.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Page File Usage",
+    "description": "Reports current and peak usage of each page file and alerts when usage is above the thresholds.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: PAGEFILE_WARN=60  Warning threshold (% used)\nEnvironment: PAGEFILE_ALERT=80  Alert threshold (% used)",
+    "env_vars": [
+      "PAGEFILE_WARN=60",
+      "PAGEFILE_ALERT=80"
+    ]
+  },
+  {
+    "guid": "88f7e655-5dfe-510a-a1d8-2bb776fab027",
+    "filename": "Windows/Powershell/Checks/Monitor - RAM Usage.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - RAM Usage",
+    "description": "Reports physical memory usage, alerts above the thresholds and lists the processes using the most memory.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: RAM_WARN=65  Warning threshold (% used)\nEnvironment: RAM_ALERT=85  Alert threshold (% used)",
+    "env_vars": [
+      "RAM_WARN=65",
+      "RAM_ALERT=85"
+    ]
+  },
+  {
+    "guid": "a87adf7a-52c3-5480-8d90-d468e503a688",
+    "filename": "Windows/Powershell/Checks/Monitor - System Uptime.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - System Uptime",
+    "description": "Reports time since the last boot and warns or alerts when the system has not been restarted within the thresholds.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "30",
+    "syntax": "Environment: UPTIME_WARN_DAYS=30  Warning threshold (days since boot)\nEnvironment: UPTIME_ALERT_DAYS=60  Alert threshold (days since boot)",
+    "env_vars": [
+      "UPTIME_WARN_DAYS=30",
+      "UPTIME_ALERT_DAYS=60"
+    ]
+  },
+  {
+    "guid": "cfbf15ad-50f7-5578-9104-fed3e6026486",
+    "filename": "Windows/Powershell/Checks/Monitor - Windows Defender Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Monitor - Windows Defender Status",
+    "description": "Checks Microsoft Defender antivirus and real-time protection state and the age of its definitions.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Monitor",
+    "default_timeout": "60",
+    "syntax": "Environment: DEFENDER_SIG_WARN_DAYS=1  Warning when definitions are older than this (days)\nEnvironment: DEFENDER_SIG_ALERT_DAYS=3  Alert when definitions are older than this (days)",
+    "env_vars": [
+      "DEFENDER_SIG_WARN_DAYS=1",
+      "DEFENDER_SIG_ALERT_DAYS=3"
+    ]
+  },
+  {
+    "guid": "5952e3ee-5cfd-5627-8102-aa4e7af99874",
+    "filename": "Windows/Powershell/Checks/Security - Guest Account Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Guest Account Status",
+    "description": "Checks whether the built-in Guest account (RID 501, even if renamed) is enabled and alerts if it is.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "04068b7b-2d31-5db7-8614-9797bcf14e6e",
+    "filename": "Windows/Powershell/Checks/Security - SMB Signing Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - SMB Signing Status",
+    "description": "Checks whether SMB signing is required by the SMB server and, optionally, the SMB client and alerts if not.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30",
+    "syntax": "Environment: SMB_CHECK_CLIENT=1  Also require client-side signing (1 = yes, 0 = server only)",
+    "env_vars": [
+      "SMB_CHECK_CLIENT=1"
+    ]
+  },
+  {
+    "guid": "e14ba90a-45af-504d-bbcb-51e92603f8bf",
+    "filename": "Windows/Powershell/Checks/Security - TPM BitLocker Readiness.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - TPM BitLocker Readiness",
+    "description": "Checks that a TPM is present and ready and that BitLocker protects the OS drive, alerting on a missing TPM and warning when BitLocker is off.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "efa44617-a529-582c-80f0-4c8de238ef5c",
+    "filename": "Windows/Powershell/Checks/Security - USB Storage Disabled.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - USB Storage Disabled",
+    "description": "Checks that USB mass storage is blocked via the USBSTOR driver (Start = 4) or the removable storage Deny All policy and alerts if not.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "c6d758a5-15ed-5d68-933d-d384e3a662dc",
+    "filename": "Windows/Powershell/Checks/Security - Windows Firewall Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Windows Firewall Status",
+    "description": "Reads the effective Windows Firewall profiles, alerting when a required profile is off and warning when one allows inbound traffic by default.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30",
+    "syntax": "Environment: FW_REQUIRED_PROFILES=Domain,Private,Public  Profiles that must be enabled",
+    "env_vars": [
+      "FW_REQUIRED_PROFILES=Domain,Private,Public"
+    ]
+  },
+  {
+    "guid": "b2b55e50-8f5f-5c98-8e5f-dca776f6f9bb",
+    "filename": "Windows/Powershell/Collect/Check - SMART Disk Health.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - SMART Disk Health",
+    "description": "Reads the SMART failure-prediction flag for every disk and alerts when any disk predicts failure.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "0dd455f2-0d34-53c0-822e-8547e286c4ff",
+    "filename": "Windows/Powershell/Collect/Collect - Disk Info.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Disk Info",
+    "description": "Lists every physical disk with model, bus and media type, size and health status.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "f94c6405-230a-5fea-a896-fceb0a8a72dd",
+    "filename": "Windows/Powershell/Collect/Collect - Hotfixes.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Hotfixes",
+    "description": "Lists installed Windows hotfixes and updates, newest first, with the most recent install date.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "90"
+  },
+  {
+    "guid": "0b30b1f7-da20-50a4-8c16-14a6bfd6bd21",
+    "filename": "Windows/Powershell/Collect/Collect - Local Users And Groups.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Local Users And Groups",
+    "description": "Lists local user accounts with status and last logon, and the members of every non-empty local group.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "90"
+  },
+  {
+    "guid": "8d5013fe-4f83-5a46-b751-c3ef2e1ac636",
+    "filename": "Windows/Powershell/Collect/Collect - Services List.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Services List",
+    "description": "Lists all services with state, start mode and run-as account, and counts automatic services that are not running.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60",
+    "syntax": "Environment: SERVICE_STATE=All  Show All, Running or Stopped services",
+    "env_vars": [
+      "SERVICE_STATE=All"
+    ]
+  },
+  {
+    "guid": "70a1b1a9-4452-58f4-9096-657806e2ec3b",
+    "filename": "Windows/Powershell/Collect/Collect - Startup Programs.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Startup Programs",
+    "description": "Lists programs started at logon from machine and per-user Run/RunOnce registry keys and Startup folders.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "801b21d5-4524-5128-8d0d-caef0289111f",
+    "filename": "Windows/Powershell/Collector Scripts/Check - Winget Source Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Winget Source Status",
+    "description": "Locates winget (also when running as SYSTEM) and alerts if it fails or has no package sources configured.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "4d2e8f2c-fb73-55e6-9974-f90f2312d8b6",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - BIOS Info.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - BIOS Info",
+    "description": "Prints BIOS manufacturer, version, release date and serial number as a single value for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "744bec85-8509-5c2b-9a94-fc9f5a38325b",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - Defender Configuration Score.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Defender Configuration Score",
+    "description": "Scores six Microsoft Defender protections and prints one value, e.g. \"5/6 (missing: Tamper Protection)\".",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60",
+    "syntax": "Environment: DEFENDER_SIG_MAX_AGE=3  Signatures older than this many days lose a point",
+    "env_vars": [
+      "DEFENDER_SIG_MAX_AGE=3"
+    ]
+  },
+  {
+    "guid": "10bb1cec-4afd-5122-baac-e6897b6a38c9",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - Domain Membership.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Domain Membership",
+    "description": "Prints the AD domain and machine role, or the workgroup name, as a single value for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "840d2cc3-9645-5757-9d8b-ce7c524d1256",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - Network Adapters.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Network Adapters",
+    "description": "Prints connected adapters on one line as \"Name: IPv4 (MAC, speed)\", separated by semicolons, for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "3471c70b-3027-587c-9ce4-4424ad9ad54b",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - OS Build.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - OS Build",
+    "description": "Prints the Windows feature version and full build as a single value, e.g. \"22H2 (19045.4291)\".",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "bb59123a-5c52-5fc0-9cba-a0195a05adef",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - Uptime.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Uptime",
+    "description": "Prints time since the last boot as a single value, e.g. \"3d 4h 12m\", for a collector task or custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "3cd7d427-8dfd-5e40-b579-885cd71fb9d7",
+    "filename": "Windows/Powershell/Identity/Check - BitLocker Key Escrow.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - BitLocker Key Escrow",
+    "description": "Checks the BitLocker Management event log for a successful Entra ID or AD DS backup of each volume's recovery password and alerts if any is missing.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "90"
+  },
+  {
+    "guid": "f0fc50dd-3db2-5296-8d7f-50fa66caa2ed",
+    "filename": "Windows/Powershell/Identity/Check - Intune Enrollment.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Intune Enrollment",
+    "description": "Checks that the device is MDM-enrolled (Intune) and warns when the last successful MDM sync is older than the threshold.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: INTUNE_SYNC_WARN_HOURS=24  Warning when the last MDM sync is older than this many hours",
+    "env_vars": [
+      "INTUNE_SYNC_WARN_HOURS=24"
+    ]
+  },
+  {
+    "guid": "6e6dda86-f22b-54ca-aab9-3295818e7cdb",
+    "filename": "Windows/Powershell/Identity/Check - LAPS Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - LAPS Status",
+    "description": "Detects Windows LAPS or legacy Microsoft LAPS policy, reports the backup directory and last password rotation, and alerts if none applies.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: LAPS_MAX_AGE_DAYS=35  Warning when the managed password was last rotated more than this many days ago",
+    "env_vars": [
+      "LAPS_MAX_AGE_DAYS=35"
+    ]
+  },
+  {
+    "guid": "46b62698-b33c-5378-ba4d-d9270750c340",
+    "filename": "Windows/Powershell/Identity/Collect - Entra Join Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Entra Join Status",
+    "description": "Prints the device join type (Entra, Hybrid, Domain, Workgroup), tenant and Entra device ID from dsregcmd /status.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "e538a5f2-17bb-508c-be07-d6a3a8fe45c3",
+    "filename": "Windows/Powershell/Maintain/Maintain - Clear All Print Queues.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Clear All Print Queues",
+    "description": "Stops the Print Spooler, deletes every queued print job file and starts the spooler again, reporting how many jobs were removed.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "120"
+  },
+  {
+    "guid": "32e7e4b4-83c1-5340-9993-e90c6e24393d",
+    "filename": "Windows/Powershell/Maintain/Maintain - Clear Windows Update Cache.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Clear Windows Update Cache",
+    "description": "Stops Windows Update and BITS, empties the SoftwareDistribution download cache, restarts the services and reports the space freed.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "300"
+  },
+  {
+    "guid": "f4030bbb-7200-5697-b7c7-81b4ec023d2f",
+    "filename": "Windows/Powershell/Maintain/Maintain - Disk Cleanup.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Disk Cleanup",
+    "description": "Runs Windows Disk Cleanup silently with every cleanup handler enabled and reports the space freed on the system drive.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "3600",
+    "syntax": "Environment: CLEANMGR_PROFILE=99  StateFlags profile number used with cleanmgr /sagerun (0-9999)",
+    "env_vars": [
+      "CLEANMGR_PROFILE=99"
+    ]
+  },
+  {
+    "guid": "75eb9b11-5563-59cb-a584-0c1738c7cf71",
+    "filename": "Windows/Powershell/Network/Check - Duplicate IP Addresses.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Duplicate IP Addresses",
+    "description": "Alerts when Windows has flagged a local IP address as a duplicate, and warns on recent address-conflict events (Tcpip 4199).",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "60",
+    "syntax": "Environment: CONFLICT_LOOKBACK_HOURS=24  Hours of System log to search for address-conflict events",
+    "env_vars": [
+      "CONFLICT_LOOKBACK_HOURS=24"
+    ]
+  },
+  {
+    "guid": "d4fde773-4591-5ac6-aa8e-6de4ad95e5a5",
+    "filename": "Windows/Powershell/Network/Check - Internet Connectivity.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Check - Internet Connectivity",
+    "description": "Tests reachability of the configured hosts (ICMP, falling back to TCP 443) and DNS resolution; alerts when nothing is reachable.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Check",
+    "default_timeout": "90",
+    "syntax": "Environment: INTERNET_HOSTS=1.1.1.1,8.8.8.8,www.google.com  Comma-separated hosts to test\nEnvironment: DNS_TEST_NAME=www.microsoft.com  Name that must resolve through DNS",
+    "env_vars": [
+      "INTERNET_HOSTS=1.1.1.1,8.8.8.8,www.google.com",
+      "DNS_TEST_NAME=www.microsoft.com"
+    ]
+  },
+  {
+    "guid": "ea6a444f-1ebd-527d-9523-7cdb8e08c4bd",
+    "filename": "Windows/Powershell/Network/Network - Add Hosts File Entry.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Add Hosts File Entry",
+    "description": "Ensures the hosts file maps HOSTS_NAME to HOSTS_IP, disabling conflicting entries for that name; no change if already present.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "30",
+    "syntax": "Environment: HOSTS_IP=  IP address to map (required)\nEnvironment: HOSTS_NAME=  Host name to map to HOSTS_IP (required)",
+    "env_vars": [
+      "HOSTS_IP=",
+      "HOSTS_NAME="
+    ]
+  },
+  {
+    "guid": "88035648-a861-56e5-9d5b-b019693b2190",
+    "filename": "Windows/Powershell/Network/Network - Disable IPv6.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Disable IPv6",
+    "description": "Unbinds IPv6 (ms_tcpip6) from the matching network adapters; adapters already unbound are left unchanged.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "60",
+    "syntax": "Environment: IPV6_ADAPTERS=*  Adapter name or wildcard pattern to change (e.g. Ethernet*)",
+    "env_vars": [
+      "IPV6_ADAPTERS=*"
+    ]
+  },
+  {
+    "guid": "31a49b72-d6c0-51ca-be2b-c994efe3d393",
+    "filename": "Windows/Powershell/Network/Network - List Open Ports.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - List Open Ports",
+    "description": "Lists listening TCP ports and bound UDP endpoints with the owning process name and PID.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "e2e6bd9d-0e45-5fb7-a67b-229eaa64d3c4",
+    "filename": "Windows/Powershell/Network/Network - Show ARP Table.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show ARP Table",
+    "description": "Shows the IPv4 neighbour (ARP) cache per interface, excluding unreachable and multicast/broadcast entries.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "9a450a6f-afd7-5784-9e46-7ed80c63253e",
+    "filename": "Windows/Powershell/Network/Network - Show DNS Config.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show DNS Config",
+    "description": "Shows the DNS servers and connection-specific suffix configured on each connected interface.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "e6b0d1c6-6042-52aa-92d6-da3327c1aa7e",
+    "filename": "Windows/Powershell/Network/Network - Show IP Addresses.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show IP Addresses",
+    "description": "Shows active IPv4 and IPv6 addresses per interface with prefix, origin (DHCP/manual) and default gateway.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "859d93ac-3742-5edc-9684-49d7bc6d16a5",
+    "filename": "Windows/Powershell/Network/Network - Show Routes.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Network - Show Routes",
+    "description": "Shows the routing table with next hop, interface and effective metric, excluding host and multicast routes by default.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Network",
+    "default_timeout": "30",
+    "syntax": "Environment: ROUTE_FAMILY=IPv4  IPv4, IPv6 or All\nEnvironment: ROUTE_ALL=0  Set to 1 to include host (/32, /128) and multicast routes",
+    "env_vars": [
+      "ROUTE_FAMILY=IPv4",
+      "ROUTE_ALL=0"
+    ]
+  },
+  {
+    "guid": "fb51d216-be71-5f3b-b9a9-8cbb8341b66b",
+    "filename": "Windows/Powershell/Quick Fixes/Maintain - Force Windows Update Check.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Force Windows Update Check",
+    "description": "Forces an immediate Windows Update scan and downloads any pending software updates so they are ready to install.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "3600",
+    "syntax": "Environment: WU_DOWNLOAD=1  Set to 0 to only scan and list updates without downloading",
+    "env_vars": [
+      "WU_DOWNLOAD=1"
+    ]
+  },
+  {
+    "guid": "48d2abd1-3ee6-5b66-b413-f533cc191678",
+    "filename": "Windows/Powershell/Quick Fixes/Security - Disable RDP UDP Transport.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Disable RDP UDP Transport",
+    "description": "Sets the Remote Desktop policy that forces RDP over TCP only (DisableUdpTransport=1) and verifies it; applies to new sessions.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "1afdc7c2-cd30-5184-b7b5-be516a882aee",
+    "filename": "Windows/Powershell/Remediation/Maintain - Reset Windows Update Components.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Reset Windows Update Components",
+    "description": "Fix for Checks/Check - Windows Update Status: stops update services, renames SoftwareDistribution and catroot2, restarts services and triggers a scan.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "600",
+    "syntax": "Environment: WU_KEEP_BACKUPS=2  Number of previous .bak folders from this script to keep for each folder (older ones are deleted)",
+    "env_vars": [
+      "WU_KEEP_BACKUPS=2"
+    ]
+  },
+  {
+    "guid": "b3a03022-cb8f-5e36-80ff-7dc66c511fe3",
+    "filename": "Windows/Powershell/Remediation/Maintain - Resync Time.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Maintain - Resync Time",
+    "description": "Fix for Checks/Check - NTP Sync: configures the Windows Time source, restarts w32time, forces a resync and reports the clock offset.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Maintain",
+    "default_timeout": "120",
+    "syntax": "Environment: NTP_SERVERS=time.windows.com  Comma-separated NTP servers for standalone machines and the PDC\nEnvironment: NTP_MODE=auto  auto (domain members follow the domain hierarchy), manual (always use NTP_SERVERS) or domain\nEnvironment: NTP_MAX_OFFSET=5  Offset in seconds above which the result counts as a partial fix",
+    "env_vars": [
+      "NTP_SERVERS=time.windows.com",
+      "NTP_MODE=auto",
+      "NTP_MAX_OFFSET=5"
+    ]
+  },
+  {
+    "guid": "081d2f37-2ffd-5ae1-9cac-f4da2a418bb2",
+    "filename": "Windows/Powershell/Remediation/Security - Disable Guest Account.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Disable Guest Account",
+    "description": "Fix for Checks/Security - Guest Account Status: disables the built-in Guest account (RID 501, even if renamed) and verifies it.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "99b48668-061a-5a9c-876c-65b98e8f1550",
+    "filename": "Windows/Powershell/Remediation/Security - Enable Defender Protection.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Enable Defender Protection",
+    "description": "Fix for Checks/Monitor - Windows Defender Status and Check - Antivirus Status: turns on Defender real-time protection, updates signatures and verifies.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "600",
+    "syntax": "Environment: DEFENDER_MAX_SIG_AGE_DAYS=2  Signatures older than this many days after the update count as a partial fix",
+    "env_vars": [
+      "DEFENDER_MAX_SIG_AGE_DAYS=2"
+    ]
+  },
+  {
+    "guid": "86132b77-ade9-5ed5-9ec0-c1fa486e7979",
+    "filename": "Windows/Powershell/Remediation/Security - Enable Windows Firewall Profiles.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Enable Windows Firewall Profiles",
+    "description": "Fix for Checks/Security - Windows Firewall Status: starts the firewall service, enables the Domain, Private and Public profiles and verifies the result.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "9216bec8-4e3d-5db6-b5e5-f372f45e5257",
+    "filename": "Windows/Powershell/Security/Security - Audit Policy.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Audit Policy",
+    "description": "Lists the effective Windows advanced audit policy for every category and subcategory using auditpol.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "3a497683-998f-5c45-a312-c9a2c3d75a58",
+    "filename": "Windows/Powershell/Security/Security - BitLocker Status.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - BitLocker Status",
+    "description": "Reports BitLocker encryption and protection status for every volume and alerts when the operating system drive is not protected.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "97a57f44-b920-5cf4-9b63-57495141c208",
+    "filename": "Windows/Powershell/Security/Security - Disable USB Storage.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Disable USB Storage",
+    "description": "Disables the USB mass storage driver (USBSTOR Start=4) so USB drives no longer mount, and verifies the setting.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "7c085a11-c396-5f50-8986-9696e71561ae",
+    "filename": "Windows/Powershell/Security/Security - Enforce SMB Signing.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Security - Enforce SMB Signing",
+    "description": "Requires SMB signing on both the SMB server and client to prevent NTLM relay attacks, and verifies the result.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Security",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "377a750b-c596-5920-b0e0-03a0ccd188ca",
+    "filename": "Windows/Powershell/Settings/Settings - Disable AutoRun.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Settings - Disable AutoRun",
+    "description": "Disables AutoRun/AutoPlay for all drive types machine-wide (NoDriveTypeAutoRun=0xFF, NoAutorun=1) and verifies the policy.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Settings",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "0f2a7519-0d59-52a3-be90-50b8785ac7f5",
+    "filename": "Windows/Powershell/Settings/Settings - Disable RDP.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Settings - Disable RDP",
+    "description": "Denies Remote Desktop connections (fDenyTSConnections=1), disables the Remote Desktop firewall rules and verifies both.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Settings",
+    "default_timeout": "60"
+  },
+  {
+    "guid": "63515de4-de22-5a0a-a4d3-85512da773ac",
+    "filename": "Windows/Powershell/Settings/Settings - Enable RDP.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Settings - Enable RDP",
+    "description": "Allows Remote Desktop connections with Network Level Authentication, enables the Remote Desktop firewall rules and verifies both.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Settings",
+    "default_timeout": "60",
+    "syntax": "Environment: RDP_REQUIRE_NLA=1  Set to 0 to leave the Network Level Authentication setting unchanged",
+    "env_vars": [
+      "RDP_REQUIRE_NLA=1"
+    ]
+  },
+  {
+    "guid": "890a07d8-bfa3-5d84-9d11-e417014f16a0",
+    "filename": "Windows/Powershell/Settings/Settings - Set DNS Servers.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Settings - Set DNS Servers",
+    "description": "Sets the IPv4 DNS servers on every connected network adapter to the configured list and verifies the result.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Settings",
+    "default_timeout": "60",
+    "syntax": "Environment: DNS_SERVERS=1.1.1.1,1.0.0.1  Comma-separated DNS server IPv4 addresses, in order of preference",
+    "env_vars": [
+      "DNS_SERVERS=1.1.1.1,1.0.0.1"
+    ]
+  },
+  {
+    "guid": "ba134867-52df-599a-9e80-60261de50810",
+    "filename": "Windows/Powershell/TRMM Agent/Collect - TRMM Agent Version.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - TRMM Agent Version",
+    "description": "Prints the installed Tactical RMM agent version, suitable for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "0c599146-67cf-576b-aaec-d756dac8d23e",
+    "filename": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Install.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Agent - Wazuh Install",
+    "description": "Installs the Wazuh agent registered to WAZUH_MANAGER in WAZUH_GROUP; if already installed, ensures it runs and checks the group.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Agent",
+    "default_timeout": "900",
+    "syntax": "Environment: WAZUH_MANAGER=  Wazuh manager address (required; legacy WazuhManager / wazuh_url also accepted)\nEnvironment: WAZUH_GROUP=default  Agent group (legacy WazuhGroup also accepted)\nEnvironment: WAZUH_VERSION=4.14.1-1  Agent package version to install\nEnvironment: WAZUH_SIGNER=*Wazuh*  Wildcard the installer's Authenticode signer subject must match",
+    "env_vars": [
+      "WAZUH_MANAGER=",
+      "WAZUH_GROUP=default",
+      "WAZUH_VERSION=4.14.1-1",
+      "WAZUH_SIGNER=*Wazuh*"
+    ]
+  },
+  {
+    "guid": "ff9b45b2-5452-5335-9815-c0cb0aa576bd",
+    "filename": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Agent Group.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Agent Group",
+    "description": "Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "b24542b0-dd68-5364-b62b-67278c5f75e9",
+    "filename": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Agent Version.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Agent Version",
+    "description": "Prints the installed Wazuh agent version, suitable for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "14de0e4f-e1b7-5cec-a75b-deb041dc9250",
+    "filename": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Manager URL.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Manager URL",
+    "description": "Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  }
+]

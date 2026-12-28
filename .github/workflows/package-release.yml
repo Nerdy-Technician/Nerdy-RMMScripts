@@ -125,6 +125,8 @@ jobs:
             release/ReleaseNotes-Linux.md
             release/SHA256SUMS.txt
             release/manifest.json
+            catalog/scripts.json
+            catalog/trmm-community-scripts.json
 
       - name: Determine next version (auto release on push)
         id: version
@@ -199,6 +201,8 @@ jobs:
           files: |
             release/${{ env.WINDOWS_ARCHIVE }}
             release/${{ env.LINUX_ARCHIVE }}
+            catalog/scripts.json
+            catalog/trmm-community-scripts.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -209,5 +213,7 @@ jobs:
           files: |
             release/${{ env.WINDOWS_ARCHIVE }}
             release/${{ env.LINUX_ARCHIVE }}
+            catalog/scripts.json
+            catalog/trmm-community-scripts.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

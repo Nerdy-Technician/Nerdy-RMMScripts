@@ -1,33 +1,34 @@
 ![Linux Logo](/Images/Linux/Tux.png)
 
-## TacticalRMM Linux Scripts Repository
+# Linux scripts
 
-## 📥 Importing Scripts into TacticalRMM Web UI
+Bash scripts for Debian/Ubuntu (and RHEL-family where noted). They run as root under the RMM agent.
 
-1. **Access** the TacticalRMM web interface.
-2. **Navigate** to the `Scripts` section.
-3. **Click** on `Import Script`.
-4. **Browse** for the downloaded script file.
-5. **Provide** a descriptive name and optional description.
-6. **Assign** appropriate tags for easy categorization.
-7. **Save** the script.
-8. **Utilize** the imported script seamlessly within TacticalRMM.
+<!-- catalog:start -->
+| Folder | Scripts | What's inside |
+|---|---|---|
+| [Audit](Audit/) | 1 | Inventory and audit reports for hypervisors and hosts. |
+| [Backup](Backup/) | 3 | Backup freshness and storage-health checks. |
+| [Collector Tasks](Collector%20Tasks/) | 15 | Single-value scripts for RMM collector tasks and custom fields. |
+| [Crontab](Crontab/) | 4 | Idempotently add scheduled maintenance jobs to root's crontab. |
+| [Customization](Customization/) | 1 | Shell and profile customisation. |
+| [Maintenance](Maintenance/) | 7 | Cleanup and housekeeping tasks. |
+| [Monitoring](Monitoring/) | 31 | Health, resource and agent checks with tiered exit codes. |
+| [Network](Network/) | 16 | Network diagnostics and configuration. |
+| [OS Scripts](OS%20Scripts/) | 2 | Operating-system updates and configuration. |
+| [Security](Security/) | 16 | Security audits, access reviews and firewall provisioning. |
+| [Software Management](Software%20Management/) | 11 | Package health checks and software installs. |
+| [Storage](Storage/) | 4 | Disk, RAID and filesystem health. |
+| [TRMM Agent](TRMM%20Agent/) | 2 | Tactical RMM agent version and updates. |
+| [Wazuh Agent](Wazuh%20Agent/) | 5 | Wazuh agent install, update and configuration. |
+<!-- catalog:end -->
 
-## 🛠️ Scripts
+## Using them in TacticalRMM
 
-### Linux 🐧
+1. **Settings → Script Manager → New Script**, type **Shell**, and paste the script.
+2. Set the timeout from the script's `TIMEOUT` header, and any settings from its `ENV` header lines
+   in *Environment vars* (e.g. `DISK_WARN=80 DISK_ALERT=95`).
+3. For script checks, add `2` to the *Warning* return codes.
 
-  - | Category  | Description | Link to Folder |
-      |-------------|-------------|-------------|
-      | [Tactical RMM Agent](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/TRMM%20Agent) | Scripts related to the Tactical RMM Agent | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/TRMM%20Agent) |
-      | [Security](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Security) | Scripts related to Security | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Security) |
-      | [OS Scripts](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/OS%20Scripts) | Scripts related for the OS | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/OS%20Scripts) |
-      | [Crontab](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Crontab) | Scripts related to Crontab | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Crontab) |
-      | [Monitoring](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Monitoring) | Scripts related to Monitoring | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Monitoring) |
-      | [Wazuh Agent](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Wazuh%20Agent) | Scripts related to Wazuh Agent | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Wazuh%20Agent) |
-      | [Software Management](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Software%20Management) | Scripts related to Software Management | [Link to Folder](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/tree/main/Linux/Software%20Management) |
-
-    
-## Issues ⚠️ 
-
-### For all Issues With any of the scripts raise an issue Tagging Linux, with your system information, and specifications CENTOS and Red Hat are not supported at this time any debian based distro or arch distro is supported, I am Planning to have redhat and CentOS Scripts soon as well as addons from my ansiable playbook
+See the [script standard](/NAMING-CONVENTION.md) for exit codes and output format.
+Found a problem? [Open an issue](https://github.com/Nerdy-Technician/Nerdy-RMMScripts/issues/new/choose) with your distro and version.

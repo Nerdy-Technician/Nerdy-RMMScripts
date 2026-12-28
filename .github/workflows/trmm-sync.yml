@@ -1,0 +1,150 @@
+name: Sync to TacticalRMM
+
+# Pushes the scripts in this repository into a TacticalRMM server with tools/trmm-sync.py.
+# Setup and options: see TRMM-SYNC.md.
+#
+# - Runs when a release is published, or manually from the Actions tab (dry run by default).
+# - Other repositories can call it as a reusable workflow (workflow_call).
+# - Does nothing until the TRMM_API_URL and TRMM_API_KEY secrets exist, so forks are safe.
+# - Uses the "tacticalrmm" environment: add required reviewers there to approve each sync.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: only show what would change'
+        type: boolean
+        default: true
+      platform:
+        description: 'Only this platform'
+        type: choice
+        options: [all, windows, linux]
+        default: all
+      categories:
+        description: 'Only these categories, comma-separated (e.g. Check,Monitor). Empty = all'
+        type: string
+        default: ''
+      read_only:
+        description: 'Skip scripts that change the system'
+        type: boolean
+        default: false
+      prune:
+        description: 'Delete managed scripts that were removed from the catalog'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      source_repo:
+        description: 'Repository to sync scripts from (owner/name)'
+        type: string
+        default: Nerdy-Technician/Nerdy-RMMScripts
+      source_ref:
+        description: 'Branch, tag or commit of source_repo. Pin a tag or commit.'
+        type: string
+        required: true
+      dry_run:
+        type: boolean
+        default: true
+      platform:
+        type: string
+        default: all
+      categories:
+        type: string
+        default: ''
+      read_only:
+        type: boolean
+        default: false
+      prune:
+        type: boolean
+        default: false
+      category_prefix:
+        description: 'Prefix for the TacticalRMM categories this sync manages'
+        type: string
+        default: Nerdy
+      runner:
+        description: 'Runner label; use a self-hosted runner if your API is not reachable from the internet'
+        type: string
+        default: ubuntu-latest
+    secrets:
+      TRMM_API_URL:
+        required: true
+      TRMM_API_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trmm-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync scripts
+    runs-on: ${{ inputs.runner || vars.TRMM_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    environment: tacticalrmm
+    steps:
+      - name: Check configuration
+        id: config
+        env:
+          TRMM_API_URL: ${{ secrets.TRMM_API_URL }}
+          TRMM_API_KEY: ${{ secrets.TRMM_API_KEY }}
+        run: |
+          if [ -z "$TRMM_API_URL" ] || [ -z "$TRMM_API_KEY" ]; then
+            echo "::notice::TRMM_API_URL / TRMM_API_KEY are not set; skipping the TacticalRMM sync. See TRMM-SYNC.md."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          repository: ${{ inputs.source_repo || github.repository }}
+          ref: ${{ inputs.source_ref || github.ref }}
+          persist-credentials: false
+
+      - name: Sync
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          TRMM_API_URL: ${{ secrets.TRMM_API_URL }}
+          TRMM_API_KEY: ${{ secrets.TRMM_API_KEY }}
+          TRMM_CATEGORY_PREFIX: ${{ inputs.category_prefix || vars.TRMM_CATEGORY_PREFIX || 'Nerdy' }}
+          # A release always applies; manual and reusable runs default to a dry run.
+          DRY_RUN: ${{ github.event_name != 'release' && (inputs.dry_run == true || inputs.dry_run == 'true') }}
+          PLATFORM: ${{ inputs.platform || 'all' }}
+          CATEGORIES: ${{ inputs.categories || '' }}
+          READ_ONLY: ${{ inputs.read_only || false }}
+          PRUNE: ${{ inputs.prune || false }}
+        run: |
+          args=()
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$PLATFORM" != "all" ] && args+=(--platform "$PLATFORM")
+          [ "$READ_ONLY" = "true" ] && args+=(--read-only)
+          [ "$PRUNE" = "true" ] && args+=(--prune --yes)
+          IFS=',' read -ra cats <<< "$CATEGORIES"
+          for c in "${cats[@]}"; do
+            c="$(echo "$c" | xargs)"
+            [ -n "$c" ] && args+=(--category "$c")
+          done
+
+          set +e
+          python3 tools/trmm-sync.py "${args[@]}" 2>&1 | tee sync.log
+          rc=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "## TacticalRMM sync"
+            echo
+            if [ "$DRY_RUN" = "true" ]; then echo "**Dry run**: nothing was changed."; echo; fi
+            echo '```'
+            cat sync.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # 2 = dry run found changes, which is not a failure.
+          if [ "$rc" -eq 2 ]; then exit 0; fi
+          exit "$rc"

@@ -1,0 +1,7 @@
+# Batch labels (call :label / goto) can break with LF-only line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Bash refuses CRLF scripts.
+*.sh  text eol=lf
+*.ps1 text
+*.png binary

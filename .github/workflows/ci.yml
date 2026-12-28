@@ -14,35 +14,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  standard:
+    name: Script standard & catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint script names and headers
+        run: python3 tools/catalog.py lint
+      - name: Generated catalog and READMEs are up to date
+        run: python3 tools/catalog.py build --check
+      - name: Catalog tool unit tests
+        run: python3 -m unittest discover -s tests -v
+
   shellcheck:
     name: ShellCheck
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      # Scripts with existing ShellCheck errors (see PR description). They are
-      # reported without failing CI; remove them from this list once fixed.
-      KNOWN_ISSUES: |
-        Linux/Monitoring/Check - MeshAgent_is_running.sh
-        Linux/Monitoring/Check - Remotely_is_running.sh
-        Linux/Monitoring/Check - Wazuh_is_running.sh
-        Linux/Network/Network - Port Scan.sh
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: ShellCheck (errors only)
+      - name: ShellCheck (warnings and errors)
         run: |
           shellcheck --version
-          git ls-files -z '*.sh' '*.bash' \
-            | grep -zvxF -f <(printf '%s\n' "$KNOWN_ISSUES" | sed '/^$/d') \
-            | xargs -0 -r shellcheck --severity=error
-      - name: ShellCheck known issues (report only)
-        continue-on-error: true
-        run: |
-          printf '%s\n' "$KNOWN_ISSUES" | sed '/^$/d' | tr '\n' '\0' \
-            | xargs -0 -r shellcheck --severity=error --format=gcc \
-            | sed -E 's/^([^:]+):([0-9]+):([0-9]+): error: (.*)$/::warning file=\1,line=\2,col=\3::\4/'
+          git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=warning --format=gcc \
+            | sed -E 's/^([^:]+):([0-9]+):([0-9]+): (warning|error): (.*)$/::\4 file=\1,line=\2,col=\3::\5/' \
+            | tee shellcheck.log
+          ! grep -q '^::' shellcheck.log
 
   powershell:
-    name: PowerShell (PSScriptAnalyzer errors)
+    name: PowerShell (PSScriptAnalyzer)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -64,13 +64,54 @@ jobs:
               $failed++
               Write-Output "::error file=$file,line=$($e.Extent.StartLineNumber)::$($e.Message)"
             }
-            foreach ($r in Invoke-ScriptAnalyzer -Path $file -Severity Error) {
+            foreach ($r in Invoke-ScriptAnalyzer -Path $file -Settings ./PSScriptAnalyzerSettings.psd1) {
               $failed++
               Write-Output "::error file=$file,line=$($r.Line)::[$($r.RuleName)] $($r.Message)"
             }
           }
-          Write-Output "Analyzed $($files.Count) PowerShell files, $failed error(s)."
+          Write-Output "Analyzed $($files.Count) PowerShell files, $failed problem(s)."
           if ($failed -gt 0) { exit 1 }
+
+  linux-runtime:
+    name: Linux scripts (bats)
+    needs: standard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install bats
+        run: |
+          git clone --depth 1 --branch v1.11.0 https://github.com/bats-core/bats-core.git "$RUNNER_TEMP/bats"
+          sudo "$RUNNER_TEMP/bats/install.sh" /usr/local
+      - name: Run read-only scripts as root
+        run: sudo --preserve-env=SCRIPT_TIMEOUT,SCAN_TIMEOUT,AUDIT_SCAN_TIMEOUT bats --print-output-on-failure tests/linux
+        env:
+          SCRIPT_TIMEOUT: "180"
+          # Keep whole-filesystem audits short on the runner; a timed-out scan still has to exit cleanly.
+          SCAN_TIMEOUT: "60"
+          AUDIT_SCAN_TIMEOUT: "60"
+
+  windows-runtime:
+    name: Windows scripts (Pester, PowerShell 5.1)
+    needs: standard
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run Pester tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Module -ListAvailable Pester | Where-Object Version -ge '5.5.0')) {
+            Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+          $config = New-PesterConfiguration
+          $config.Run.Path = 'tests/windows'
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Detailed'
+          $config.TestResult.Enabled = $true
+          $config.TestResult.OutputPath = 'pester-results.xml'
+          Invoke-Pester -Configuration $config
 
   actionlint:
     name: Lint workflows
@@ -107,7 +148,7 @@ jobs:
   # Merges Dependabot PRs once every check above has passed.
   dependabot-automerge:
     name: Auto-merge Dependabot
-    needs: [shellcheck, powershell, actionlint, dependency-review, secret-scan]
+    needs: [standard, shellcheck, powershell, linux-runtime, windows-runtime, actionlint, dependency-review, secret-scan]
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:

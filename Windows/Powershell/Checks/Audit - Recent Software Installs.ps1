@@ -1,1 +1,0 @@
-Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Sort-Object InstallDate -Descending | Select DisplayName, InstallDate -First 15 | Format-Table

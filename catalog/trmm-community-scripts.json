@@ -1948,34 +1948,21 @@
     ]
   },
   {
-    "guid": "24b2b1cd-c8bd-5b13-8988-4be47ec82785",
-    "filename": "Linux/TRMM Agent/Agent - TRMM Version.sh",
+    "guid": "3a722e32-a6b6-5950-a6a0-8d9a793ac07a",
+    "filename": "Linux/TRMM Agent/Collect - TRMM Agent Version.sh",
     "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - TRMM Version",
+    "name": "Collect - TRMM Agent Version",
     "description": "Prints the installed Tactical RMM agent version (for a custom field).",
     "shell": "shell",
     "supported_platforms": [
       "linux"
     ],
-    "category": "Nerdy (Linux):Agent",
+    "category": "Nerdy (Linux):Collect",
     "default_timeout": "15",
     "syntax": "Environment: AGENT_BIN=/usr/local/bin/rmmagent  Path to the Tactical RMM agent binary",
     "env_vars": [
       "AGENT_BIN=/usr/local/bin/rmmagent"
     ]
-  },
-  {
-    "guid": "20dc946e-e5be-542a-a426-a52340488446",
-    "filename": "Linux/Wazuh Agent/Agent - Wazuh Fetch Group.sh",
-    "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - Wazuh Fetch Group",
-    "description": "Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings.",
-    "shell": "shell",
-    "supported_platforms": [
-      "linux"
-    ],
-    "category": "Nerdy (Linux):Agent",
-    "default_timeout": "15"
   },
   {
     "guid": "1fe20394-beeb-5d73-9971-c724c0df2083",
@@ -2035,16 +2022,29 @@
     ]
   },
   {
-    "guid": "c684281e-f2ca-5a68-81a9-1eab53122544",
-    "filename": "Linux/Wazuh Agent/Agent - Wazuh Version.sh",
+    "guid": "e592382e-1343-5bac-8a95-e1d039dd1191",
+    "filename": "Linux/Wazuh Agent/Collect - Wazuh Agent Group.sh",
     "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - Wazuh Version",
+    "name": "Collect - Wazuh Agent Group",
+    "description": "Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings.",
+    "shell": "shell",
+    "supported_platforms": [
+      "linux"
+    ],
+    "category": "Nerdy (Linux):Collect",
+    "default_timeout": "15"
+  },
+  {
+    "guid": "29bdb071-b462-5f7a-a40c-523fb5020c82",
+    "filename": "Linux/Wazuh Agent/Collect - Wazuh Agent Version.sh",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Agent Version",
     "description": "Prints the installed Wazuh agent version (for a custom field).",
     "shell": "shell",
     "supported_platforms": [
       "linux"
     ],
-    "category": "Nerdy (Linux):Agent",
+    "category": "Nerdy (Linux):Collect",
     "default_timeout": "15"
   },
   {
@@ -2943,23 +2943,6 @@
     "default_timeout": "60"
   },
   {
-    "guid": "20b0cb7c-7646-5d91-92f6-8efc25eb5f46",
-    "filename": "Windows/Powershell/Collector Scripts/Audit - Defender Configuration Score.ps1",
-    "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Audit - Defender Configuration Score",
-    "description": "Scores six Microsoft Defender protections and prints one value, e.g. \"5/6 (missing: Tamper Protection)\".",
-    "shell": "powershell",
-    "supported_platforms": [
-      "windows"
-    ],
-    "category": "Nerdy (Win):Audit",
-    "default_timeout": "60",
-    "syntax": "Environment: DEFENDER_SIG_MAX_AGE=3  Signatures older than this many days lose a point",
-    "env_vars": [
-      "DEFENDER_SIG_MAX_AGE=3"
-    ]
-  },
-  {
     "guid": "801b21d5-4524-5128-8d0d-caef0289111f",
     "filename": "Windows/Powershell/Collector Scripts/Check - Winget Source Status.ps1",
     "submittedBy": "https://github.com/Nerdy-Technician",
@@ -2984,6 +2967,23 @@
     ],
     "category": "Nerdy (Win):Collect",
     "default_timeout": "30"
+  },
+  {
+    "guid": "744bec85-8509-5c2b-9a94-fc9f5a38325b",
+    "filename": "Windows/Powershell/Collector Scripts/Collect - Defender Configuration Score.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Defender Configuration Score",
+    "description": "Scores six Microsoft Defender protections and prints one value, e.g. \"5/6 (missing: Tamper Protection)\".",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "60",
+    "syntax": "Environment: DEFENDER_SIG_MAX_AGE=3  Signatures older than this many days lose a point",
+    "env_vars": [
+      "DEFENDER_SIG_MAX_AGE=3"
+    ]
   },
   {
     "guid": "10bb1cec-4afd-5122-baac-e6897b6a38c9",
@@ -3502,42 +3502,16 @@
     ]
   },
   {
-    "guid": "689241b8-2ab0-558c-9156-943e589cdf36",
-    "filename": "Windows/Powershell/TRMM Agent/Agent - TRMM Version.ps1",
+    "guid": "ba134867-52df-599a-9e80-60261de50810",
+    "filename": "Windows/Powershell/TRMM Agent/Collect - TRMM Agent Version.ps1",
     "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - TRMM Version",
+    "name": "Collect - TRMM Agent Version",
     "description": "Prints the installed Tactical RMM agent version, suitable for a custom field.",
     "shell": "powershell",
     "supported_platforms": [
       "windows"
     ],
-    "category": "Nerdy (Win):Agent",
-    "default_timeout": "30"
-  },
-  {
-    "guid": "fb953d12-10ae-563a-8094-f79df64d9c72",
-    "filename": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Fetch Group.ps1",
-    "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - Wazuh Fetch Group",
-    "description": "Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field.",
-    "shell": "powershell",
-    "supported_platforms": [
-      "windows"
-    ],
-    "category": "Nerdy (Win):Agent",
-    "default_timeout": "30"
-  },
-  {
-    "guid": "a7463625-40a9-5bf3-a102-ca40cd1f8cdd",
-    "filename": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Fetch Manager URL.ps1",
-    "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - Wazuh Fetch Manager URL",
-    "description": "Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field.",
-    "shell": "powershell",
-    "supported_platforms": [
-      "windows"
-    ],
-    "category": "Nerdy (Win):Agent",
+    "category": "Nerdy (Win):Collect",
     "default_timeout": "30"
   },
   {
@@ -3561,16 +3535,42 @@
     ]
   },
   {
-    "guid": "18a06d66-f12c-5ea5-a0c6-02edfc23c8e6",
-    "filename": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Version.ps1",
+    "guid": "ff9b45b2-5452-5335-9815-c0cb0aa576bd",
+    "filename": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Agent Group.ps1",
     "submittedBy": "https://github.com/Nerdy-Technician",
-    "name": "Agent - Wazuh Version",
+    "name": "Collect - Wazuh Agent Group",
+    "description": "Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "b24542b0-dd68-5364-b62b-67278c5f75e9",
+    "filename": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Agent Version.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Agent Version",
     "description": "Prints the installed Wazuh agent version, suitable for a custom field.",
     "shell": "powershell",
     "supported_platforms": [
       "windows"
     ],
-    "category": "Nerdy (Win):Agent",
+    "category": "Nerdy (Win):Collect",
+    "default_timeout": "30"
+  },
+  {
+    "guid": "14de0e4f-e1b7-5cec-a75b-deb041dc9250",
+    "filename": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Manager URL.ps1",
+    "submittedBy": "https://github.com/Nerdy-Technician",
+    "name": "Collect - Wazuh Manager URL",
+    "description": "Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field.",
+    "shell": "powershell",
+    "supported_platforms": [
+      "windows"
+    ],
+    "category": "Nerdy (Win):Collect",
     "default_timeout": "30"
   }
 ]

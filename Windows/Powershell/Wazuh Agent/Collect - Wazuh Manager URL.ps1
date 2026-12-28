@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Agent - Wazuh Fetch Manager URL
+    Collect - Wazuh Manager URL
 .DESCRIPTION
     Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field.
 .NOTES

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# SYNOPSIS:    Agent - TRMM Version
+# SYNOPSIS:    Collect - TRMM Agent Version
 # DESCRIPTION: Prints the installed Tactical RMM agent version (for a custom field).
 # MODIFIES:    No
 # TIMEOUT:     15

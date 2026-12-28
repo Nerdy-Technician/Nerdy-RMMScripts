@@ -7,8 +7,8 @@ Wazuh agent install, update and configuration.
 
 | Script (5) | Description | Changes system | Settings |
 |---|---|---|---|
-| [Agent - Wazuh Fetch Group](Agent%20-%20Wazuh%20Fetch%20Group.sh) | Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings. | No | — |
 | [Agent - Wazuh Install](Agent%20-%20Wazuh%20Install.sh) | Installs and enrols the Wazuh agent from the signed Wazuh repository (apt or dnf/yum), or verifies an existing install and its group. | Yes | `WAZUH_MANAGER`, `WAZUH_AGENT_GROUP`, `WAZUH_VERSION`, `WAZUH_REGISTRATION_PASSWORD`, `WAZUH_AGENT_NAME`, `WAZUH_GPG_FINGERPRINT` |
 | [Agent - Wazuh Update](Agent%20-%20Wazuh%20Update.sh) | Upgrades an installed Wazuh agent to a given version from the signed Wazuh repository and confirms it is running. | Yes | `WA_VERSION`, `WAZUH_GPG_FINGERPRINT` |
 | [Agent - Wazuh Update Server](Agent%20-%20Wazuh%20Update%20Server.sh) | Points the Wazuh agent at a new manager address in ossec.conf (with a backup) and restarts the agent. | Yes | `SERVER_ADDRESS` |
-| [Agent - Wazuh Version](Agent%20-%20Wazuh%20Version.sh) | Prints the installed Wazuh agent version (for a custom field). | No | — |
+| [Collect - Wazuh Agent Group](Collect%20-%20Wazuh%20Agent%20Group.sh) | Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings. | No | — |
+| [Collect - Wazuh Agent Version](Collect%20-%20Wazuh%20Agent%20Version.sh) | Prints the installed Wazuh agent version (for a custom field). | No | — |

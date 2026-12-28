@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# SYNOPSIS:    Agent - Wazuh Fetch Group
+# SYNOPSIS:    Collect - Wazuh Agent Group
 # DESCRIPTION: Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings.
 # MODIFIES:    No
 # TIMEOUT:     15

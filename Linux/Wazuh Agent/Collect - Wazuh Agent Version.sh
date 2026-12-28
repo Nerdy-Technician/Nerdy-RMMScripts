@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# SYNOPSIS:    Agent - Wazuh Version
+# SYNOPSIS:    Collect - Wazuh Agent Version
 # DESCRIPTION: Prints the installed Wazuh agent version (for a custom field).
 # MODIFIES:    No
 # TIMEOUT:     15

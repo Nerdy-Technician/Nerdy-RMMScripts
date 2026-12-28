@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Agent - Wazuh Fetch Group
+    Collect - Wazuh Agent Group
 .DESCRIPTION
     Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field.
 .NOTES

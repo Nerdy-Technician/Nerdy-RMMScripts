@@ -2995,13 +2995,13 @@
       "fix": ""
     },
     {
-      "name": "Agent - TRMM Version",
-      "category": "Agent",
+      "name": "Collect - TRMM Agent Version",
+      "category": "Collect",
       "platform": "linux",
       "shell": "shell",
       "folder": "Linux/TRMM Agent",
-      "path": "Linux/TRMM Agent/Agent - TRMM Version.sh",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Linux/TRMM%20Agent/Agent%20-%20TRMM%20Version.sh",
+      "path": "Linux/TRMM Agent/Collect - TRMM Agent Version.sh",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Linux/TRMM%20Agent/Collect%20-%20TRMM%20Agent%20Version.sh",
       "description": "Prints the installed Tactical RMM agent version (for a custom field).",
       "modifies": false,
       "timeout": 15,
@@ -3014,22 +3014,6 @@
           "description": "Path to the Tactical RMM agent binary"
         }
       ],
-      "fix": ""
-    },
-    {
-      "name": "Agent - Wazuh Fetch Group",
-      "category": "Agent",
-      "platform": "linux",
-      "shell": "shell",
-      "folder": "Linux/Wazuh Agent",
-      "path": "Linux/Wazuh Agent/Agent - Wazuh Fetch Group.sh",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Linux/Wazuh%20Agent/Agent%20-%20Wazuh%20Fetch%20Group.sh",
-      "description": "Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings.",
-      "modifies": false,
-      "timeout": 15,
-      "requires": "",
-      "exit_codes": "0 Collected | 1 Wazuh agent not installed or no group found",
-      "env": [],
       "fix": ""
     },
     {
@@ -3129,13 +3113,29 @@
       "fix": ""
     },
     {
-      "name": "Agent - Wazuh Version",
-      "category": "Agent",
+      "name": "Collect - Wazuh Agent Group",
+      "category": "Collect",
       "platform": "linux",
       "shell": "shell",
       "folder": "Linux/Wazuh Agent",
-      "path": "Linux/Wazuh Agent/Agent - Wazuh Version.sh",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Linux/Wazuh%20Agent/Agent%20-%20Wazuh%20Version.sh",
+      "path": "Linux/Wazuh Agent/Collect - Wazuh Agent Group.sh",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Linux/Wazuh%20Agent/Collect%20-%20Wazuh%20Agent%20Group.sh",
+      "description": "Prints the Wazuh agent's group(s), comma-separated, from the manager-pushed shared config or the enrolment settings.",
+      "modifies": false,
+      "timeout": 15,
+      "requires": "",
+      "exit_codes": "0 Collected | 1 Wazuh agent not installed or no group found",
+      "env": [],
+      "fix": ""
+    },
+    {
+      "name": "Collect - Wazuh Agent Version",
+      "category": "Collect",
+      "platform": "linux",
+      "shell": "shell",
+      "folder": "Linux/Wazuh Agent",
+      "path": "Linux/Wazuh Agent/Collect - Wazuh Agent Version.sh",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Linux/Wazuh%20Agent/Collect%20-%20Wazuh%20Agent%20Version.sh",
       "description": "Prints the installed Wazuh agent version (for a custom field).",
       "modifies": false,
       "timeout": 15,
@@ -4386,28 +4386,6 @@
       "fix": ""
     },
     {
-      "name": "Audit - Defender Configuration Score",
-      "category": "Audit",
-      "platform": "windows",
-      "shell": "powershell",
-      "folder": "Windows/Powershell/Collector Scripts",
-      "path": "Windows/Powershell/Collector Scripts/Audit - Defender Configuration Score.ps1",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Collector%20Scripts/Audit%20-%20Defender%20Configuration%20Score.ps1",
-      "description": "Scores six Microsoft Defender protections and prints one value, e.g. \"5/6 (missing: Tamper Protection)\".",
-      "modifies": false,
-      "timeout": 60,
-      "requires": "",
-      "exit_codes": "0 Collected (or Defender not available) | 1 Could not read Defender status",
-      "env": [
-        {
-          "name": "DEFENDER_SIG_MAX_AGE",
-          "default": "3",
-          "description": "Signatures older than this many days lose a point"
-        }
-      ],
-      "fix": ""
-    },
-    {
       "name": "Check - Winget Source Status",
       "category": "Check",
       "platform": "windows",
@@ -4437,6 +4415,28 @@
       "requires": "",
       "exit_codes": "0 Collected | 1 Could not read BIOS information",
       "env": [],
+      "fix": ""
+    },
+    {
+      "name": "Collect - Defender Configuration Score",
+      "category": "Collect",
+      "platform": "windows",
+      "shell": "powershell",
+      "folder": "Windows/Powershell/Collector Scripts",
+      "path": "Windows/Powershell/Collector Scripts/Collect - Defender Configuration Score.ps1",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Collector%20Scripts/Collect%20-%20Defender%20Configuration%20Score.ps1",
+      "description": "Scores six Microsoft Defender protections and prints one value, e.g. \"5/6 (missing: Tamper Protection)\".",
+      "modifies": false,
+      "timeout": 60,
+      "requires": "",
+      "exit_codes": "0 Collected (or Defender not available) | 1 Could not read Defender status",
+      "env": [
+        {
+          "name": "DEFENDER_SIG_MAX_AGE",
+          "default": "3",
+          "description": "Signatures older than this many days lose a point"
+        }
+      ],
       "fix": ""
     },
     {
@@ -5109,50 +5109,18 @@
       "fix": ""
     },
     {
-      "name": "Agent - TRMM Version",
-      "category": "Agent",
+      "name": "Collect - TRMM Agent Version",
+      "category": "Collect",
       "platform": "windows",
       "shell": "powershell",
       "folder": "Windows/Powershell/TRMM Agent",
-      "path": "Windows/Powershell/TRMM Agent/Agent - TRMM Version.ps1",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/TRMM%20Agent/Agent%20-%20TRMM%20Version.ps1",
+      "path": "Windows/Powershell/TRMM Agent/Collect - TRMM Agent Version.ps1",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/TRMM%20Agent/Collect%20-%20TRMM%20Agent%20Version.ps1",
       "description": "Prints the installed Tactical RMM agent version, suitable for a custom field.",
       "modifies": false,
       "timeout": 30,
       "requires": "",
       "exit_codes": "0 Version printed | 1 Agent not found",
-      "env": [],
-      "fix": ""
-    },
-    {
-      "name": "Agent - Wazuh Fetch Group",
-      "category": "Agent",
-      "platform": "windows",
-      "shell": "powershell",
-      "folder": "Windows/Powershell/Wazuh Agent",
-      "path": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Fetch Group.ps1",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Wazuh%20Agent/Agent%20-%20Wazuh%20Fetch%20Group.ps1",
-      "description": "Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field.",
-      "modifies": false,
-      "timeout": 30,
-      "requires": "",
-      "exit_codes": "0 Group printed | 1 ossec.conf or group not found",
-      "env": [],
-      "fix": ""
-    },
-    {
-      "name": "Agent - Wazuh Fetch Manager URL",
-      "category": "Agent",
-      "platform": "windows",
-      "shell": "powershell",
-      "folder": "Windows/Powershell/Wazuh Agent",
-      "path": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Fetch Manager URL.ps1",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Wazuh%20Agent/Agent%20-%20Wazuh%20Fetch%20Manager%20URL.ps1",
-      "description": "Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field.",
-      "modifies": false,
-      "timeout": 30,
-      "requires": "",
-      "exit_codes": "0 Address printed | 1 ossec.conf or address not found",
       "env": [],
       "fix": ""
     },
@@ -5194,18 +5162,50 @@
       "fix": ""
     },
     {
-      "name": "Agent - Wazuh Version",
-      "category": "Agent",
+      "name": "Collect - Wazuh Agent Group",
+      "category": "Collect",
       "platform": "windows",
       "shell": "powershell",
       "folder": "Windows/Powershell/Wazuh Agent",
-      "path": "Windows/Powershell/Wazuh Agent/Agent - Wazuh Version.ps1",
-      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Wazuh%20Agent/Agent%20-%20Wazuh%20Version.ps1",
+      "path": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Agent Group.ps1",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Wazuh%20Agent/Collect%20-%20Wazuh%20Agent%20Group.ps1",
+      "description": "Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field.",
+      "modifies": false,
+      "timeout": 30,
+      "requires": "",
+      "exit_codes": "0 Group printed | 1 ossec.conf or group not found",
+      "env": [],
+      "fix": ""
+    },
+    {
+      "name": "Collect - Wazuh Agent Version",
+      "category": "Collect",
+      "platform": "windows",
+      "shell": "powershell",
+      "folder": "Windows/Powershell/Wazuh Agent",
+      "path": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Agent Version.ps1",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Wazuh%20Agent/Collect%20-%20Wazuh%20Agent%20Version.ps1",
       "description": "Prints the installed Wazuh agent version, suitable for a custom field.",
       "modifies": false,
       "timeout": 30,
       "requires": "",
       "exit_codes": "0 Version printed | 1 Agent not installed",
+      "env": [],
+      "fix": ""
+    },
+    {
+      "name": "Collect - Wazuh Manager URL",
+      "category": "Collect",
+      "platform": "windows",
+      "shell": "powershell",
+      "folder": "Windows/Powershell/Wazuh Agent",
+      "path": "Windows/Powershell/Wazuh Agent/Collect - Wazuh Manager URL.ps1",
+      "url": "https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Windows/Powershell/Wazuh%20Agent/Collect%20-%20Wazuh%20Manager%20URL.ps1",
+      "description": "Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field.",
+      "modifies": false,
+      "timeout": 30,
+      "requires": "",
+      "exit_codes": "0 Address printed | 1 ossec.conf or address not found",
       "env": [],
       "fix": ""
     }

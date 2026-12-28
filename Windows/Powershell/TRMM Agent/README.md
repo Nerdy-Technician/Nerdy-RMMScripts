@@ -7,4 +7,4 @@ Tactical RMM agent information.
 
 | Script (1) | Description | Changes system | Settings |
 |---|---|---|---|
-| [Agent - TRMM Version](Agent%20-%20TRMM%20Version.ps1) | Prints the installed Tactical RMM agent version, suitable for a custom field. | No | — |
+| [Collect - TRMM Agent Version](Collect%20-%20TRMM%20Agent%20Version.ps1) | Prints the installed Tactical RMM agent version, suitable for a custom field. | No | — |

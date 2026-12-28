@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Agent - Wazuh Version
+    Collect - Wazuh Agent Version
 .DESCRIPTION
     Prints the installed Wazuh agent version, suitable for a custom field.
 .NOTES

@@ -8,4 +8,4 @@ Tactical RMM agent version and updates.
 | Script (2) | Description | Changes system | Settings |
 |---|---|---|---|
 | [Agent - TRMM Update](Agent%20-%20TRMM%20Update.sh) | Starts a detached update of the Tactical RMM Linux agent using the community LinuxRMM-Script, outside the agent's own service. | Yes | `UPDATE_SCRIPT_URL`, `UPDATE_SCRIPT_SHA256`, `UPDATE_LOG` |
-| [Agent - TRMM Version](Agent%20-%20TRMM%20Version.sh) | Prints the installed Tactical RMM agent version (for a custom field). | No | `AGENT_BIN` |
+| [Collect - TRMM Agent Version](Collect%20-%20TRMM%20Agent%20Version.sh) | Prints the installed Tactical RMM agent version (for a custom field). | No | `AGENT_BIN` |

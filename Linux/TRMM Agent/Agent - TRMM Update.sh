@@ -81,5 +81,5 @@ fi
 
 echo "OK: agent update started in the background (unit $UNIT, arch $arch)"
 echo "current version: ${current:-unknown}"
-echo "Progress is logged to $UPDATE_LOG; run 'Agent - TRMM Version' later to confirm the new version."
+echo "Progress is logged to $UPDATE_LOG; run 'Collect - TRMM Agent Version' later to confirm the new version."
 exit 0

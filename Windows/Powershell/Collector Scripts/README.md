@@ -7,9 +7,9 @@ Single-value scripts for RMM collector tasks and custom fields.
 
 | Script (7) | Description | Changes system | Settings |
 |---|---|---|---|
-| [Audit - Defender Configuration Score](Audit%20-%20Defender%20Configuration%20Score.ps1) | Scores six Microsoft Defender protections and prints one value, e.g. "5/6 (missing: Tamper Protection)". | No | `DEFENDER_SIG_MAX_AGE` |
 | [Check - Winget Source Status](Check%20-%20Winget%20Source%20Status.ps1) | Locates winget (also when running as SYSTEM) and alerts if it fails or has no package sources configured. | No | — |
 | [Collect - BIOS Info](Collect%20-%20BIOS%20Info.ps1) | Prints BIOS manufacturer, version, release date and serial number as a single value for a custom field. | No | — |
+| [Collect - Defender Configuration Score](Collect%20-%20Defender%20Configuration%20Score.ps1) | Scores six Microsoft Defender protections and prints one value, e.g. "5/6 (missing: Tamper Protection)". | No | `DEFENDER_SIG_MAX_AGE` |
 | [Collect - Domain Membership](Collect%20-%20Domain%20Membership.ps1) | Prints the AD domain and machine role, or the workgroup name, as a single value for a custom field. | No | — |
 | [Collect - Network Adapters](Collect%20-%20Network%20Adapters.ps1) | Prints connected adapters on one line as "Name: IPv4 (MAC, speed)", separated by semicolons, for a custom field. | No | — |
 | [Collect - OS Build](Collect%20-%20OS%20Build.ps1) | Prints the Windows feature version and full build as a single value, e.g. "22H2 (19045.4291)". | No | — |

@@ -7,7 +7,7 @@ Wazuh agent install and configuration.
 
 | Script (4) | Description | Changes system | Settings |
 |---|---|---|---|
-| [Agent - Wazuh Fetch Group](Agent%20-%20Wazuh%20Fetch%20Group.ps1) | Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field. | No | — |
-| [Agent - Wazuh Fetch Manager URL](Agent%20-%20Wazuh%20Fetch%20Manager%20URL.ps1) | Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field. | No | — |
 | [Agent - Wazuh Install](Agent%20-%20Wazuh%20Install.ps1) | Installs the Wazuh agent registered to WAZUH_MANAGER in WAZUH_GROUP; if already installed, ensures it runs and checks the group. | Yes | `WAZUH_MANAGER`, `WAZUH_GROUP`, `WAZUH_VERSION`, `WAZUH_SIGNER` |
-| [Agent - Wazuh Version](Agent%20-%20Wazuh%20Version.ps1) | Prints the installed Wazuh agent version, suitable for a custom field. | No | — |
+| [Collect - Wazuh Agent Group](Collect%20-%20Wazuh%20Agent%20Group.ps1) | Prints the Wazuh agent group(s) configured in ossec.conf, suitable for a custom field. | No | — |
+| [Collect - Wazuh Agent Version](Collect%20-%20Wazuh%20Agent%20Version.ps1) | Prints the installed Wazuh agent version, suitable for a custom field. | No | — |
+| [Collect - Wazuh Manager URL](Collect%20-%20Wazuh%20Manager%20URL.ps1) | Prints the Wazuh manager address(es) configured in ossec.conf, comma-separated, suitable for a custom field. | No | — |

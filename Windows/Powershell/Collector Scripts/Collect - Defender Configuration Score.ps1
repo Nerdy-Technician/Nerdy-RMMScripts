@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Audit - Defender Configuration Score
+    Collect - Defender Configuration Score
 .DESCRIPTION
     Scores six Microsoft Defender protections and prints one value, e.g. "5/6 (missing: Tamper Protection)".
 .NOTES

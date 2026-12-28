@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Agent - TRMM Version
+    Collect - TRMM Agent Version
 .DESCRIPTION
     Prints the installed Tactical RMM agent version, suitable for a custom field.
 .NOTES

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerdy RMM Scripts</title>
+<meta name="description" content="Searchable catalog of Windows and Linux RMM scripts for TacticalRMM and other RMMs.">
+<link rel="icon" href="https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/Images/Favicon.png">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1b1f24; --muted: #5d6673; --line: #dde1e6;
+    --accent: #0b6bcb; --accent-soft: #e6f0fb; --warn: #9a5b00; --warn-soft: #fdf1dc;
+    --ok: #1d7a3e; --ok-soft: #e3f4e9; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1216; --panel: #171b21; --text: #e6e9ed; --muted: #9aa4b1; --line: #2a3039;
+      --accent: #5aa9f5; --accent-soft: #15263a; --warn: #f0b45a; --warn-soft: #33270f;
+      --ok: #5ccf86; --ok-soft: #10291a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1216; --panel: #171b21; --text: #e6e9ed; --muted: #9aa4b1; --line: #2a3039;
+    --accent: #5aa9f5; --accent-soft: #15263a; --warn: #f0b45a; --warn-soft: #33270f;
+    --ok: #5ccf86; --ok-soft: #10291a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 32px 0 20px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  header .links { margin-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .controls { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0;
+              border-bottom: 1px solid var(--line); }
+  input[type=search] { width: 100%; padding: 10px 12px; font: inherit; color: var(--text);
+                       background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  input[type=search]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit;
+          font-size: 13px; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .sep { width: 1px; background: var(--line); margin: 0 4px; }
+  .count { color: var(--muted); font-size: 13px; margin: 14px 0 8px; }
+  ul.results { list-style: none; margin: 0 0 48px; padding: 0; display: grid; gap: 8px; }
+  li.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .card > button { all: unset; display: block; width: 100%; padding: 12px 14px; cursor: pointer; box-sizing: border-box; }
+  .card > button:focus-visible { outline: 2px solid var(--accent); border-radius: 10px; }
+  .row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .name { font-weight: 600; }
+  .desc { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .tag { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--bg); color: var(--muted);
+         border: 1px solid var(--line); white-space: nowrap; }
+  .tag.mod { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .tag.ro { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .detail { display: none; padding: 0 14px 14px; border-top: 1px solid var(--line); }
+  .card.open .detail { display: block; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  code { font-family: var(--mono); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 4px 0 12px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line);
+         background: var(--bg); color: var(--text); cursor: pointer; text-decoration: none; }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .empty { color: var(--muted); padding: 24px 0; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 2px; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Nerdy RMM Scripts</h1>
+    <p id="summary">Windows and Linux scripts for TacticalRMM and any other RMM.</p>
+    <div class="links">
+      <a href="https://github.com/Nerdy-Technician/Nerdy-RMMScripts">GitHub repository</a>
+      <a href="https://github.com/Nerdy-Technician/Nerdy-RMMScripts/blob/main/NAMING-CONVENTION.md">Script standard &amp; exit codes</a>
+      <a href="trmm-community-scripts.json" download>TacticalRMM import JSON</a>
+      <a href="scripts.json">Catalog JSON</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search scripts, e.g. bitlocker, disk, wazuh" aria-label="Search scripts" autocomplete="off">
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <div class="count" id="count" aria-live="polite"></div>
+  <ul class="results" id="results"></ul>
+</div>
+
+<script>
+const SOURCES = ['scripts.json', 'https://raw.githubusercontent.com/Nerdy-Technician/Nerdy-RMMScripts/main/catalog/scripts.json'];
+const BLOB = 'https://github.com/Nerdy-Technician/Nerdy-RMMScripts/blob/main/';
+const state = { q: '', platform: null, category: null, readonly: false };
+let scripts = [];
+
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) n.append(k);
+  return n;
+};
+
+async function load() {
+  for (const src of SOURCES) {
+    try {
+      const res = await fetch(src);
+      if (res.ok) return (await res.json()).scripts;
+    } catch (_) { /* try next source */ }
+  }
+  throw new Error('Could not load the catalog.');
+}
+
+function chip(label, pressed, onclick) {
+  return el('button', { class: 'chip', type: 'button', 'aria-pressed': String(pressed), onclick }, label);
+}
+
+function renderFilters() {
+  const box = document.getElementById('filters');
+  box.replaceChildren();
+  for (const [value, label] of [[null, 'All'], ['windows', 'Windows'], ['linux', 'Linux']]) {
+    box.append(chip(label, state.platform === value, () => { state.platform = value; update(); }));
+  }
+  box.append(el('span', { class: 'sep', 'aria-hidden': 'true' }));
+  const cats = [...new Set(scripts.map(s => s.category))].sort();
+  for (const c of cats) {
+    box.append(chip(c, state.category === c, () => { state.category = state.category === c ? null : c; update(); }));
+  }
+  box.append(el('span', { class: 'sep', 'aria-hidden': 'true' }));
+  box.append(chip('Read-only only', state.readonly, () => { state.readonly = !state.readonly; update(); }));
+}
+
+function matches(s) {
+  if (state.platform && s.platform !== state.platform) return false;
+  if (state.category && s.category !== state.category) return false;
+  if (state.readonly && s.modifies) return false;
+  if (!state.q) return true;
+  const hay = [s.name, s.description, s.folder, s.requires, ...s.env.map(e => e.name)].join(' ').toLowerCase();
+  return state.q.split(/\s+/).every(w => hay.includes(w));
+}
+
+function copy(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = old), 1200);
+  });
+}
+
+function card(s) {
+  const li = el('li', { class: 'card' });
+  const envLine = s.env.map(e => `${e.name}=${e.default}`).join(' ');
+  const detail = el('div', { class: 'detail' },
+    el('dl', {},
+      el('dt', {}, 'Path'), el('dd', {}, el('code', {}, s.path)),
+      el('dt', {}, 'Shell'), el('dd', {}, s.shell),
+      el('dt', {}, 'Timeout'), el('dd', {}, `${s.timeout} s`),
+      el('dt', {}, 'Exit codes'), el('dd', {}, s.exit_codes),
+      s.requires ? [el('dt', {}, 'Requires'), el('dd', {}, s.requires)] : null,
+    ),
+    s.env.length ? el('table', {},
+      el('thead', {}, el('tr', {}, el('th', {}, 'Setting'), el('th', {}, 'Default'), el('th', {}, 'Meaning'))),
+      el('tbody', {}, s.env.map(e => el('tr', {},
+        el('td', {}, el('code', {}, e.name)), el('td', {}, el('code', {}, e.default || '(empty)')), el('td', {}, e.description)))),
+    ) : null,
+    el('div', { class: 'actions' },
+      el('a', { class: 'btn', href: BLOB + encodeURI(s.path), target: '_blank', rel: 'noopener' }, 'View source'),
+      el('button', { class: 'btn', type: 'button', onclick: e => copy(s.url, e.target) }, 'Copy raw URL'),
+      envLine ? el('button', { class: 'btn', type: 'button', onclick: e => copy(envLine, e.target) }, 'Copy TRMM env vars') : null,
+    ),
+  );
+  const head = el('button', { type: 'button', 'aria-expanded': 'false', onclick: () => {
+      const open = li.classList.toggle('open'); head.setAttribute('aria-expanded', String(open));
+    } },
+    el('div', { class: 'row' },
+      el('span', { class: 'name' }, s.name),
+      el('span', { class: 'tag' }, s.platform === 'windows' ? (s.shell === 'cmd' ? 'Windows · Batch' : 'Windows · PowerShell') : 'Linux · Bash'),
+      el('span', { class: s.modifies ? 'tag mod' : 'tag ro' }, s.modifies ? 'Changes system' : 'Read-only'),
+    ),
+    el('div', { class: 'desc' }, s.description),
+  );
+  li.append(head, detail);
+  return li;
+}
+
+function update() {
+  renderFilters();
+  const list = scripts.filter(matches);
+  document.getElementById('count').textContent = `${list.length} of ${scripts.length} scripts`;
+  const ul = document.getElementById('results');
+  ul.replaceChildren(...list.map(card));
+  if (!list.length) ul.append(el('li', { class: 'empty' }, 'No scripts match. Try fewer words or clear a filter.'));
+}
+
+document.getElementById('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); update(); });
+
+load().then(data => {
+  scripts = data.sort((a, b) => a.name.localeCompare(b.name));
+  const win = scripts.filter(s => s.platform === 'windows').length;
+  document.getElementById('summary').textContent =
+    `${scripts.length} scripts for TacticalRMM and any other RMM: ${win} Windows, ${scripts.length - win} Linux.`;
+  update();
+}).catch(err => {
+  document.getElementById('count').textContent = err.message;
+});
+</script>
+</body>
+</html>
